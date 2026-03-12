@@ -1,0 +1,39 @@
+name: drosophila_web_demo
+description: >
+  Web demo of Drosophila clinical trial matching.
+  Runs in demo mode with sample patient data, or with a real FHIR server
+  via SMART on FHIR launch.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  drosophila_core: ^0.1.0
+  drosophila_flutter: ^0.1.0
+  fhir_r4: ^0.5.1
+  fhir_r4_auth: ^0.5.1
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  very_good_analysis: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+dependency_overrides:
+  drosophila_core:
+    path: ../../packages/drosophila_core
+  drosophila_flutter:
+    path: ../../packages/drosophila_flutter
+  fhir_r4:
+    path: ../../../fhir_r4/packages/fhir_r4
+  fhir_r4_auth:
+    path: ../../../fhir_r4/packages/fhir_r4_auth
+  fhir_r4_at_rest:
+    path: ../../../fhir_r4/packages/fhir_r4_at_rest
+  fhir_r4_cds_hooks:
+    path: ../../../fhir_r4/packages/fhir_r4_cds_hooks
+  fhir_r4_path:
+    path: ../../../fhir_r4/packages/fhir_r4_path

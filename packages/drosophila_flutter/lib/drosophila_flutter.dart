@@ -20,6 +20,7 @@ export 'src/widgets/verdict_badge.dart';
 export 'src/widgets/verdict_counts.dart';
 
 // Services
+export 'src/services/smart_launch_service.dart';
 export 'src/services/trial_matching_cds_service.dart';
 
 // Theme

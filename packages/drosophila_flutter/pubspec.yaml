@@ -1,0 +1,29 @@
+name: drosophila_flutter
+description: >
+  Flutter UI for Drosophila clinical trial matching. SMART on FHIR app
+  that runs inside Epic to surface ranked trial matches at the point of care.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  drosophila_core: ^0.1.0
+  fhir_r4: ^0.5.1
+  fhir_r4_auth: ^0.5.1
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  very_good_analysis: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+dependency_overrides:
+  drosophila_core:
+    path: ../drosophila_core
+  fhir_r4:
+    path: ../../../fhir_r4/packages/fhir_r4
+  fhir_r4_auth:
+    path: ../../../fhir_r4/packages/fhir_r4_auth

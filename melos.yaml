@@ -1,0 +1,26 @@
+name: drosophila
+repository: https://github.com/fhir-fli/drosophila
+
+packages:
+  - packages/*
+  - examples/*
+
+command:
+  bootstrap:
+    usePubspecOverrides: true
+
+scripts:
+  analyze:
+    exec: dart analyze --fatal-infos
+    packageFilters:
+      dirExists: lib
+
+  format:
+    exec: dart format --set-exit-if-changed .
+    packageFilters:
+      dirExists: lib
+
+  test:
+    exec: dart test
+    packageFilters:
+      dirExists: test

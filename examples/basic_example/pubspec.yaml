@@ -1,0 +1,12 @@
+name: basic_example
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  drosophila_core: ^0.1.0
+
+dependency_overrides:
+  drosophila_core:
+    path: ../../packages/drosophila_core

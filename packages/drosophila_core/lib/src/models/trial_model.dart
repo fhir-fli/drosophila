@@ -10,9 +10,11 @@ class TrialModel {
     required this.title,
     this.status,
     this.phase,
+    this.description,
     this.conditions = const [],
     this.interventions = const [],
     this.sponsor,
+    this.enrollmentCount,
     this.locations = const [],
     this.inclusionCriteria = const [],
     this.exclusionCriteria = const [],
@@ -31,6 +33,9 @@ class TrialModel {
   /// Study phase (e.g., "Phase 2", "Phase 3").
   final String? phase;
 
+  /// Brief summary of the study.
+  final String? description;
+
   /// Target conditions (e.g., ["Breast Cancer"]).
   final List<String> conditions;
 
@@ -39,6 +44,9 @@ class TrialModel {
 
   /// Lead sponsor name.
   final String? sponsor;
+
+  /// Target or actual enrollment count.
+  final int? enrollmentCount;
 
   /// Study locations.
   final List<TrialLocation> locations;

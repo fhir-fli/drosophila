@@ -243,6 +243,18 @@ class _TrialInfoSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
+          if (trial.description != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                trial.description!,
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: DrosophilaColors.textSecondary,
+                  height: 1.4,
+                ),
+              ),
+            ),
           if (trial.conditions.isNotEmpty)
             _InfoRow(
               label: 'Conditions',
@@ -255,6 +267,11 @@ class _TrialInfoSection extends StatelessWidget {
             ),
           if (trial.sponsor != null)
             _InfoRow(label: 'Sponsor', value: trial.sponsor!),
+          if (trial.enrollmentCount != null)
+            _InfoRow(
+              label: 'Enrollment',
+              value: '${trial.enrollmentCount} participants',
+            ),
           if (trial.locations.isNotEmpty)
             _InfoRow(
               label: 'Sites',

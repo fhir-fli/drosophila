@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
 import 'package:drosophila_flutter/src/widgets/criterion_row.dart';
+import 'package:drosophila_flutter/src/widgets/recruitment_status_badge.dart';
 import 'package:drosophila_flutter/src/widgets/score_ring.dart';
 import 'package:drosophila_flutter/src/widgets/verdict_badge.dart';
 import 'package:drosophila_flutter/src/widgets/verdict_counts.dart';
@@ -123,13 +124,7 @@ class _HeaderSection extends StatelessWidget {
                 ),
               if (trial.status != null) ...[
                 const SizedBox(width: 8),
-                Text(
-                  trial.status!,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: DrosophilaColors.textSecondary,
-                  ),
-                ),
+                RecruitmentStatusBadge(status: trial.status!),
               ],
               const Spacer(),
               VerdictBadge(verdict: result.verdict),

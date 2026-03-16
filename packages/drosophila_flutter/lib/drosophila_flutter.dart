@@ -14,6 +14,7 @@ export 'src/screens/trial_list_screen.dart';
 
 // Widgets
 export 'src/widgets/criterion_row.dart';
+export 'src/widgets/recruitment_status_badge.dart';
 export 'src/widgets/score_ring.dart';
 export 'src/widgets/trial_card.dart';
 export 'src/widgets/verdict_badge.dart';

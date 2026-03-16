@@ -13,10 +13,10 @@
 
 ## In Progress
 
-### Phase 9: Recruitment Status Display (F8)
-- [ ] Add recruitment status badge to TrialCard widget
-- [ ] Color-code by status (Recruiting=green, Not Yet=blue, Enrolling By Invitation=amber)
-- [ ] Add tests for status badge rendering
+### Phase 9: Recruitment Status Display (F8) -- DONE
+- [x] Add recruitment status badge to TrialCard widget
+- [x] Color-code by status (Recruiting=green, Not Yet=blue, Enrolling By Invitation=amber)
+- [x] Add tests for status badge rendering
 
 ### Phase 10: Enhanced Prior Therapy (F10)
 - [ ] Group concurrent medications into treatment lines (by overlapping dates)

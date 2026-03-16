@@ -15,6 +15,8 @@ void main() {
     PerformanceStatus? performanceStatus,
     List<StagingInfo> staging = const [],
     List<BiomarkerResult> biomarkers = const [],
+    List<MedicationInfo> medications = const [],
+    int? priorLinesOfTherapy,
   }) {
     return PatientProfile(
       patientId: 'test-patient',
@@ -24,6 +26,8 @@ void main() {
       performanceStatus: performanceStatus,
       staging: staging,
       biomarkers: biomarkers,
+      medications: medications,
+      priorLinesOfTherapy: priorLinesOfTherapy,
     );
   }
 
@@ -233,6 +237,102 @@ void main() {
       expect(results.first.trial.nctId, 'NCT00000001');
       expect(results.first.verdict, MatchVerdict.met);
       expect(results.last.verdict, MatchVerdict.notMet);
+    });
+  });
+
+  group('TherapyMatcher — line of therapy', () {
+    test('inclusion met when patient has enough prior lines', () {
+      final trial = createTestTrial(
+        inclusion: [
+          const StructuredCriterion(
+            rawText: '≥2 prior lines of systemic therapy',
+            category: CriterionCategory.priorTherapy,
+            isExclusion: false,
+            structuredValue: TherapyRequirement(lineCount: 2),
+            confidence: 0.9,
+          ),
+        ],
+      );
+      final patient = createTestPatient(priorLinesOfTherapy: 3);
+      final result = engine.match(trial, patient);
+      expect(result.criterionResults.first.verdict, MatchVerdict.met);
+    });
+
+    test('inclusion not met when patient has fewer prior lines', () {
+      final trial = createTestTrial(
+        inclusion: [
+          const StructuredCriterion(
+            rawText: '≥2 prior lines of systemic therapy',
+            category: CriterionCategory.priorTherapy,
+            isExclusion: false,
+            structuredValue: TherapyRequirement(lineCount: 2),
+            confidence: 0.9,
+          ),
+        ],
+      );
+      final patient = createTestPatient(priorLinesOfTherapy: 1);
+      final result = engine.match(trial, patient);
+      expect(result.criterionResults.first.verdict, MatchVerdict.notMet);
+    });
+
+    test('indeterminate when line count unknown', () {
+      final trial = createTestTrial(
+        inclusion: [
+          const StructuredCriterion(
+            rawText: '≥2 prior lines of systemic therapy',
+            category: CriterionCategory.priorTherapy,
+            isExclusion: false,
+            structuredValue: TherapyRequirement(lineCount: 2),
+            confidence: 0.9,
+          ),
+        ],
+      );
+      final patient = createTestPatient();
+      final result = engine.match(trial, patient);
+      expect(
+        result.criterionResults.first.verdict,
+        MatchVerdict.indeterminate,
+      );
+    });
+
+    test('exclusion not met when patient exceeds line count', () {
+      final trial = createTestTrial(
+        exclusion: [
+          const StructuredCriterion(
+            rawText: 'No more than 3 prior lines of therapy',
+            category: CriterionCategory.priorTherapy,
+            isExclusion: true,
+            structuredValue: TherapyRequirement(lineCount: 3),
+            confidence: 0.9,
+          ),
+        ],
+      );
+      final patient = createTestPatient(priorLinesOfTherapy: 4);
+      final result = engine.match(trial, patient);
+      expect(result.criterionResults.first.verdict, MatchVerdict.notMet);
+    });
+
+    test('matches specific therapy names', () {
+      final trial = createTestTrial(
+        inclusion: [
+          const StructuredCriterion(
+            rawText: 'Prior platinum-based chemotherapy',
+            category: CriterionCategory.priorTherapy,
+            isExclusion: false,
+            structuredValue: TherapyRequirement(
+              therapyNames: ['carboplatin'],
+            ),
+            confidence: 0.9,
+          ),
+        ],
+      );
+      final patient = createTestPatient(
+        medications: [
+          const MedicationInfo(name: 'Carboplatin', status: 'completed'),
+        ],
+      );
+      final result = engine.match(trial, patient);
+      expect(result.criterionResults.first.verdict, MatchVerdict.met);
     });
   });
 

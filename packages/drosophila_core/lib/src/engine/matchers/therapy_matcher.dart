@@ -61,7 +61,49 @@ class TherapyMatcher extends CriterionMatcher {
       );
     }
 
-    // Line count matching would require structured prior lines data
+    // Line count matching
+    if (value.lineCount != null && patient.priorLinesOfTherapy != null) {
+      final required = value.lineCount!;
+      final actual = patient.priorLinesOfTherapy!;
+
+      if (criterion.isExclusion) {
+        // e.g., "No more than 2 prior lines" — patient has too many
+        if (actual >= required) {
+          return CriterionMatchResult(
+            criterion: criterion,
+            verdict: MatchVerdict.notMet,
+            patientValue: '$actual prior lines',
+            reason: 'Patient has $actual prior lines '
+                '(exclusion threshold: $required)',
+          );
+        }
+        return CriterionMatchResult(
+          criterion: criterion,
+          verdict: MatchVerdict.met,
+          patientValue: '$actual prior lines',
+          reason: 'Patient has $actual prior lines '
+              '(below exclusion threshold of $required)',
+        );
+      }
+
+      // Inclusion: e.g., "≥2 prior lines of therapy"
+      if (actual >= required) {
+        return CriterionMatchResult(
+          criterion: criterion,
+          verdict: MatchVerdict.met,
+          patientValue: '$actual prior lines',
+          reason: 'Patient has $actual prior lines (≥$required required)',
+        );
+      }
+      return CriterionMatchResult(
+        criterion: criterion,
+        verdict: MatchVerdict.notMet,
+        patientValue: '$actual prior lines',
+        reason: 'Patient has $actual prior lines '
+            '(requires ≥$required)',
+      );
+    }
+
     return CriterionMatchResult(
       criterion: criterion,
       verdict: MatchVerdict.indeterminate,

@@ -49,7 +49,11 @@ const _mariaSantos = PatientProfile(
   medications: [
     MedicationInfo(name: 'Trastuzumab', status: 'active'),
     MedicationInfo(name: 'Letrozole', status: 'active'),
+    MedicationInfo(name: 'Doxorubicin', status: 'completed'),
+    MedicationInfo(name: 'Cyclophosphamide', status: 'completed'),
+    MedicationInfo(name: 'Paclitaxel', status: 'completed'),
   ],
+  priorLinesOfTherapy: 2,
 );
 
 const _jamesChen = PatientProfile(
@@ -86,7 +90,10 @@ const _jamesChen = PatientProfile(
   medications: [
     MedicationInfo(name: 'Osimertinib', status: 'completed'),
     MedicationInfo(name: 'Carboplatin', status: 'completed'),
+    MedicationInfo(name: 'Pemetrexed', status: 'completed'),
+    MedicationInfo(name: 'Pembrolizumab', status: 'active'),
   ],
+  priorLinesOfTherapy: 2,
 );
 
 const _aishaWilliams = PatientProfile(
@@ -124,4 +131,9 @@ const _aishaWilliams = PatientProfile(
     LabResult(name: 'AST', loincCode: '1920-8', value: 22, unit: 'U/L'),
   ],
   performanceStatus: PerformanceStatus(score: 0),
+  medications: [
+    MedicationInfo(name: 'Doxorubicin', status: 'completed'),
+    MedicationInfo(name: 'Cyclophosphamide', status: 'completed'),
+  ],
+  priorLinesOfTherapy: 1,
 );

@@ -15,6 +15,7 @@ class PatientProfile {
     this.medications = const [],
     this.procedures = const [],
     this.comorbidities = const [],
+    this.priorLinesOfTherapy,
   });
 
   final String patientId;
@@ -44,6 +45,14 @@ class PatientProfile {
 
   /// Comorbid conditions (non-cancer).
   final List<ComorbidityInfo> comorbidities;
+
+  /// Number of prior systemic lines of therapy the patient has received.
+  ///
+  /// In oncology, a "line of therapy" is a distinct treatment regimen. When
+  /// explicitly available from the EHR (e.g., documented in clinical notes or
+  /// structured oncology data), this is used directly. Otherwise it can be
+  /// estimated from completed medication courses.
+  final int? priorLinesOfTherapy;
 
   @override
   String toString() => 'PatientProfile($patientId, age: $age, sex: $sex)';

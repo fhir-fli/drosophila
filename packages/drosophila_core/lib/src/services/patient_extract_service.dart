@@ -188,6 +188,8 @@ class PatientExtractService {
     required List<MedicationRequest> medications,
     required List<Procedure> procedures,
   }) {
+    final extractedMeds = _extractMedications(medications);
+
     return PatientProfile(
       patientId: patientId,
       age: _extractAge(patient),
@@ -197,9 +199,10 @@ class PatientExtractService {
       biomarkers: _extractBiomarkers(observations),
       labResults: _extractLabs(observations),
       performanceStatus: _extractPerformanceStatus(observations),
-      medications: _extractMedications(medications),
+      medications: extractedMeds,
       procedures: _extractProcedures(procedures),
       comorbidities: _extractComorbidities(conditions),
+      priorLinesOfTherapy: _estimatePriorLines(extractedMeds),
     );
   }
 
@@ -729,6 +732,19 @@ class PatientExtractService {
         code: proc.code?.coding?.firstOrNull?.code?.valueString,
       );
     }).toList();
+  }
+
+  /// Estimate prior lines of therapy from completed medication courses.
+  ///
+  /// Each completed anti-cancer medication is counted as one line. This is
+  /// a rough estimate — in practice, medications given concurrently (e.g.,
+  /// carboplatin + pemetrexed) form a single line, but without reliable
+  /// date overlap data we conservatively count distinct completed regimens.
+  int? _estimatePriorLines(List<MedicationInfo> medications) {
+    final completed =
+        medications.where((m) => m.status == 'completed').toList();
+    if (completed.isEmpty) return null;
+    return completed.length;
   }
 
   List<ComorbidityInfo> _extractComorbidities(List<Condition> conditions) {

@@ -34,16 +34,29 @@ class MatchingSession {
   final TrialStoreService _storeService;
   final MatchingEngine _engine;
 
+  /// Default recruitment statuses to fetch.
+  ///
+  /// ClinicalTrials.gov supports pipe-delimited status values.
+  /// We default to actively open trials only.
+  static const String activeRecruitmentStatuses =
+      'RECRUITING|ENROLLING_BY_INVITATION|NOT_YET_RECRUITING';
+
   /// Search for trials and cache results.
+  ///
+  /// By default, only trials that are actively recruiting (or not yet
+  /// recruiting) are returned. Pass [status] to override — use `null`
+  /// to fetch all statuses regardless of recruitment state.
   Future<List<TrialModel>> searchTrials({
     required String condition,
     String? location,
     int pageSize = 10,
+    String? status = activeRecruitmentStatuses,
   }) async {
     final trials = await _ingestService.fetchTrials(
       condition: condition,
       location: location,
       pageSize: pageSize,
+      status: status,
     );
     _storeService.storeAll(trials);
     return trials;

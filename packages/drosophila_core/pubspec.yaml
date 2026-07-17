@@ -11,20 +11,12 @@ environment:
 
 dependencies:
   collection: ^1.18.0
-  fhir_r4: ^0.5.1
-  fhir_r4_at_rest: ^0.5.1
-  fhir_r4_path: ^0.5.1
+  fhir_r4: ^0.6.1
+  fhir_r4_at_rest: ^0.6.0
+  fhir_r4_path: ^0.6.0
   http: ^1.2.0
   meta: ^1.11.0
 
 dev_dependencies:
   very_good_analysis: ^6.0.0
   test: ^1.25.0
-
-dependency_overrides:
-  fhir_r4:
-    path: ../../../fhir_r4/packages/fhir_r4
-  fhir_r4_at_rest:
-    path: ../../../fhir_r4/packages/fhir_r4_at_rest
-  fhir_r4_path:
-    path: ../../../fhir_r4/packages/fhir_r4_path

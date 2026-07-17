@@ -10,9 +10,9 @@ environment:
 
 dependencies:
   drosophila_core: ^0.1.0
-  fhir_r4: ^0.5.1
-  fhir_r4_auth: ^0.5.1
-  fhir_r4_cds_hooks: ^0.5.1
+  fhir_r4: ^0.6.1
+  fhir_r4_auth: ^0.6.0
+  fhir_r4_cds_hooks: ^0.6.0
   flutter:
     sdk: flutter
   url_launcher: ^6.3.1
@@ -28,13 +28,3 @@ dev_dependencies:
 dependency_overrides:
   drosophila_core:
     path: ../drosophila_core
-  fhir_r4:
-    path: ../../../fhir_r4/packages/fhir_r4
-  fhir_r4_auth:
-    path: ../../../fhir_r4/packages/fhir_r4_auth
-  fhir_r4_cds_hooks:
-    path: ../../../fhir_r4/packages/fhir_r4_cds_hooks
-  fhir_r4_at_rest:
-    path: ../../../fhir_r4/packages/fhir_r4_at_rest
-  fhir_r4_path:
-    path: ../../../fhir_r4/packages/fhir_r4_path

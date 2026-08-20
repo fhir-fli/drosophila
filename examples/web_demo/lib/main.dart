@@ -44,8 +44,7 @@ class _DemoLauncherState extends State<_DemoLauncher> {
   Widget build(BuildContext context) {
     if (_launched && _selectedPatient != null) {
       final patient = samplePatients[_selectedPatient]!;
-      final condition =
-          patient.primaryCancerCondition?.display ?? 'cancer';
+      final condition = patient.primaryCancerCondition?.display ?? 'cancer';
 
       return _DemoMatchingScreen(
         patient: patient,
@@ -158,14 +157,12 @@ class _PatientOption extends StatelessWidget {
           child: Row(
             children: [
               CircleAvatar(
-                backgroundColor:
-                    Theme.of(context).colorScheme.primaryContainer,
+                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
                 child: Text(
                   name[0],
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
-                    color:
-                        Theme.of(context).colorScheme.onPrimaryContainer,
+                    color: Theme.of(context).colorScheme.onPrimaryContainer,
                   ),
                 ),
               ),
@@ -318,8 +315,8 @@ class _DemoMatchingScreenState extends State<_DemoMatchingScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.error_outline, size: 48,
-                    color: DrosophilaColors.notMet),
+                const Icon(Icons.error_outline,
+                    size: 48, color: DrosophilaColors.notMet),
                 const SizedBox(height: 12),
                 Text('Failed to load trials',
                     style: Theme.of(context).textTheme.titleMedium),
@@ -480,8 +477,7 @@ class _TrialResultsBodyState extends State<_TrialResultsBody> {
                       result: result,
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                          builder: (_) =>
-                              TrialDetailScreen(result: result),
+                          builder: (_) => TrialDetailScreen(result: result),
                         ),
                       ),
                     );

@@ -31,7 +31,8 @@ class BiomarkerMatcher extends CriterionMatcher {
 
     // Find matching biomarker by name
     final matches = patient.biomarkers.where(
-      (b) => b.name.toLowerCase().contains(value.biomarkerName.toLowerCase()) ||
+      (b) =>
+          b.name.toLowerCase().contains(value.biomarkerName.toLowerCase()) ||
           value.biomarkerName.toLowerCase().contains(b.name.toLowerCase()),
     );
 

@@ -83,8 +83,7 @@ void main() {
     });
 
     test('extracts ULN-based requirement', () {
-      final result =
-          extractor.extract('AST ≤2.5 x ULN') as LabRequirement?;
+      final result = extractor.extract('AST ≤2.5 x ULN') as LabRequirement?;
       expect(result, isNotNull);
       expect(result!.loincCode, '1920-8');
       expect(result.value, 2.5);
@@ -103,8 +102,8 @@ void main() {
     });
 
     test('extracts stage range', () {
-      final result = extractor.extract('Stage III to IV disease')
-          as StagingRequirement?;
+      final result =
+          extractor.extract('Stage III to IV disease') as StagingRequirement?;
       expect(result, isNotNull);
       expect(result!.acceptedStages, containsAll(['III', 'IV']));
     });

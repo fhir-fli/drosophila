@@ -69,8 +69,7 @@ class SmartLaunchService {
         if (resource is Patient) {
           final name = resource.name?.firstOrNull;
           if (name != null) {
-            final given =
-                name.given?.map((e) => e.toString()).join(' ') ?? '';
+            final given = name.given?.map((e) => e.toString()).join(' ') ?? '';
             final family = name.family?.toString() ?? '';
             final display = '$given $family'.trim();
             if (display.isNotEmpty) return display;
@@ -103,9 +102,14 @@ class SmartLaunchService {
     required String clientId,
     required Uri redirectUri,
     required Map<String, String> queryParameters,
-    List<String> scopes = const ['launch', 'patient/Patient.read',
-      'patient/Condition.read', 'patient/Observation.read',
-      'patient/MedicationRequest.read', 'patient/Procedure.read'],
+    List<String> scopes = const [
+      'launch',
+      'patient/Patient.read',
+      'patient/Condition.read',
+      'patient/Observation.read',
+      'patient/MedicationRequest.read',
+      'patient/Procedure.read'
+    ],
     bool enablePkce = true,
     bool enableOpenId = true,
   }) {
@@ -134,9 +138,13 @@ class SmartLaunchService {
     required String clientId,
     required String fhirBaseUrl,
     required Uri redirectUri,
-    List<String> scopes = const ['patient/Patient.read',
-      'patient/Condition.read', 'patient/Observation.read',
-      'patient/MedicationRequest.read', 'patient/Procedure.read'],
+    List<String> scopes = const [
+      'patient/Patient.read',
+      'patient/Condition.read',
+      'patient/Observation.read',
+      'patient/MedicationRequest.read',
+      'patient/Procedure.read'
+    ],
     bool enablePkce = true,
     bool enableOpenId = true,
   }) {

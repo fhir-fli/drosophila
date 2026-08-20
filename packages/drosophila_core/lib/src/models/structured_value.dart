@@ -143,8 +143,7 @@ class BiomarkerRequirement extends StructuredValue {
           comparator == other.comparator;
 
   @override
-  int get hashCode =>
-      Object.hash(biomarkerName, status, threshold, comparator);
+  int get hashCode => Object.hash(biomarkerName, status, threshold, comparator);
 }
 
 /// ECOG performance status requirement (e.g., "ECOG ≤2").
@@ -265,8 +264,7 @@ class UnstructuredCriterion extends StructuredValue {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is UnstructuredCriterion &&
-          normalizedText == other.normalizedText;
+      other is UnstructuredCriterion && normalizedText == other.normalizedText;
 
   @override
   int get hashCode => normalizedText.hashCode;

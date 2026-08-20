@@ -22,12 +22,9 @@ class TrialCard extends StatelessWidget {
       if (cr.verdict == MatchVerdict.met && cr.patientValue != null) {
         final cat = cr.criterion.category;
         final label = switch (cat) {
-          CriterionCategory.biomarkers =>
-            cr.patientValue!,
-          CriterionCategory.staging =>
-            cr.patientValue!,
-          CriterionCategory.performanceStatus =>
-            'ECOG ${cr.patientValue}',
+          CriterionCategory.biomarkers => cr.patientValue!,
+          CriterionCategory.staging => cr.patientValue!,
+          CriterionCategory.performanceStatus => 'ECOG ${cr.patientValue}',
           _ => null,
         };
         if (label != null && !reasons.contains(label)) {
@@ -65,8 +62,7 @@ class TrialCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color:
-                                Theme.of(context).colorScheme.primary,
+                            color: Theme.of(context).colorScheme.primary,
                           ),
                         ),
                         if (trial.phase != null) ...[

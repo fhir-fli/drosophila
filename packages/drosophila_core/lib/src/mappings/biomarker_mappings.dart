@@ -20,8 +20,7 @@ const Map<String, BiomarkerMapping> biomarkerMappings = {
 
   // Microsatellite instability / mismatch repair
   'msi': BiomarkerMapping('81695-9', 'MSI', 'LOINC'),
-  'microsatellite instability':
-      BiomarkerMapping('81695-9', 'MSI', 'LOINC'),
+  'microsatellite instability': BiomarkerMapping('81695-9', 'MSI', 'LOINC'),
   'mmr': BiomarkerMapping('81695-9', 'MMR', 'LOINC'),
   'mismatch repair': BiomarkerMapping('81695-9', 'MMR', 'LOINC'),
 

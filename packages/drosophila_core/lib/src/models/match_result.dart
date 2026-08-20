@@ -35,8 +35,7 @@ class CriterionMatchResult {
   final String? reason;
 
   @override
-  String toString() =>
-      '${verdict.name}: ${criterion.rawText}'
+  String toString() => '${verdict.name}: ${criterion.rawText}'
       '${patientValue != null ? ' (patient: $patientValue)' : ''}'
       '${reason != null ? ' — $reason' : ''}';
 }
@@ -67,10 +66,9 @@ class TrialMatchResult {
   int get notMetCount =>
       criterionResults.where((r) => r.verdict == MatchVerdict.notMet).length;
 
-  int get indeterminateCount =>
-      criterionResults
-          .where((r) => r.verdict == MatchVerdict.indeterminate)
-          .length;
+  int get indeterminateCount => criterionResults
+      .where((r) => r.verdict == MatchVerdict.indeterminate)
+      .length;
 
   @override
   String toString() =>

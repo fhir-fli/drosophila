@@ -18,8 +18,7 @@ class TrialIngestService {
   final http.Client _client;
   final CriteriaParser _parser;
 
-  static const String _baseUrl =
-      'https://clinicaltrials.gov/api/v2/studies';
+  static const String _baseUrl = 'https://clinicaltrials.gov/api/v2/studies';
 
   /// Fetch trials matching a condition query.
   ///
@@ -59,8 +58,7 @@ class TrialIngestService {
   }
 
   TrialModel? _parseStudy(Map<String, dynamic> study) {
-    final protocol =
-        study['protocolSection'] as Map<String, dynamic>? ?? {};
+    final protocol = study['protocolSection'] as Map<String, dynamic>? ?? {};
 
     // Identification
     final idModule =
@@ -96,24 +94,20 @@ class TrialIngestService {
     // Conditions
     final conditionsModule =
         protocol['conditionsModule'] as Map<String, dynamic>? ?? {};
-    final conditions = (conditionsModule['conditions'] as List<dynamic>?)
-            ?.cast<String>() ??
-        [];
+    final conditions =
+        (conditionsModule['conditions'] as List<dynamic>?)?.cast<String>() ??
+            [];
 
     // Sponsor
     final sponsorModule =
-        protocol['sponsorCollaboratorsModule'] as Map<String, dynamic>? ??
-            {};
-    final leadSponsor =
-        sponsorModule['leadSponsor'] as Map<String, dynamic>?;
+        protocol['sponsorCollaboratorsModule'] as Map<String, dynamic>? ?? {};
+    final leadSponsor = sponsorModule['leadSponsor'] as Map<String, dynamic>?;
     final sponsor = leadSponsor?['name'] as String?;
 
     // Locations
     final contactsModule =
-        protocol['contactsLocationsModule'] as Map<String, dynamic>? ??
-            {};
-    final locationsList =
-        contactsModule['locations'] as List<dynamic>? ?? [];
+        protocol['contactsLocationsModule'] as Map<String, dynamic>? ?? {};
+    final locationsList = contactsModule['locations'] as List<dynamic>? ?? [];
     final locations = locationsList
         .cast<Map<String, dynamic>>()
         .map(
@@ -128,8 +122,7 @@ class TrialIngestService {
 
     // Interventions
     final armsModule =
-        protocol['armsInterventionsModule'] as Map<String, dynamic>? ??
-            {};
+        protocol['armsInterventionsModule'] as Map<String, dynamic>? ?? {};
     final interventionsList =
         armsModule['interventions'] as List<dynamic>? ?? [];
     final interventions = interventionsList
@@ -141,8 +134,7 @@ class TrialIngestService {
     // Eligibility criteria — parse free text into structured criteria
     final eligModule =
         protocol['eligibilityModule'] as Map<String, dynamic>? ?? {};
-    final criteriaText =
-        eligModule['eligibilityCriteria'] as String? ?? '';
+    final criteriaText = eligModule['eligibilityCriteria'] as String? ?? '';
 
     final rawCriteria = _parseCriteriaText(criteriaText);
     final parsed = _parser.parseAll(rawCriteria);
@@ -209,8 +201,7 @@ class TrialIngestService {
       }
 
       // Check if this is a new bullet point
-      final bulletMatch =
-          RegExp(r'^[\*\-\d]+[\.\)]*\s*(.*)').firstMatch(line);
+      final bulletMatch = RegExp(r'^[\*\-\d]+[\.\)]*\s*(.*)').firstMatch(line);
       if (bulletMatch != null) {
         _flushBuffer(buffer, criteria, isExclusion: isExclusion);
         final content = bulletMatch.group(1)?.trim() ?? '';

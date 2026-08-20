@@ -76,7 +76,8 @@ class StagingMatcher extends CriterionMatcher {
     if (patientOrder == null || acceptedOrder == null) return false;
 
     // If accepted is a general stage (no letter suffix), match any substage
-    if (acceptedStage.length <= 3 && !RegExp(r'[A-C]$').hasMatch(acceptedStage)) {
+    if (acceptedStage.length <= 3 &&
+        !RegExp(r'[A-C]$').hasMatch(acceptedStage)) {
       return patientOrder == acceptedOrder;
     }
 

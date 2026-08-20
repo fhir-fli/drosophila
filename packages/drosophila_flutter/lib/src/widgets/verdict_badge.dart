@@ -12,23 +12,23 @@ class VerdictBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (icon, label, fg, bg) = switch (verdict) {
       MatchVerdict.met => (
-        Icons.check_circle_rounded,
-        'Met',
-        DrosophilaColors.met,
-        DrosophilaColors.metLight,
-      ),
+          Icons.check_circle_rounded,
+          'Met',
+          DrosophilaColors.met,
+          DrosophilaColors.metLight,
+        ),
       MatchVerdict.notMet => (
-        Icons.cancel_rounded,
-        'Not met',
-        DrosophilaColors.notMet,
-        DrosophilaColors.notMetLight,
-      ),
+          Icons.cancel_rounded,
+          'Not met',
+          DrosophilaColors.notMet,
+          DrosophilaColors.notMetLight,
+        ),
       MatchVerdict.indeterminate => (
-        Icons.help_rounded,
-        'Unknown',
-        DrosophilaColors.indeterminate,
-        DrosophilaColors.indeterminateLight,
-      ),
+          Icons.help_rounded,
+          'Unknown',
+          DrosophilaColors.indeterminate,
+          DrosophilaColors.indeterminateLight,
+        ),
     };
 
     return Container(

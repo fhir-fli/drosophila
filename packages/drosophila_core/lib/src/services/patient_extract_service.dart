@@ -237,17 +237,16 @@ class PatientExtractService {
         final system = coding.system?.valueString;
         if (code == null) continue;
 
-        final isCancer = isIcd10Cancer(code, system) ||
-            isSnomedCancer(code, system);
+        final isCancer =
+            isIcd10Cancer(code, system) || isSnomedCancer(code, system);
         if (isCancer) {
           return CancerCondition(
             code: code,
             display: coding.display?.valueString ??
                 condition.code?.text?.valueString,
             bodySite: condition.bodySite?.firstOrNull?.text?.valueString,
-            histology:
-                condition.bodySite?.firstOrNull?.coding?.firstOrNull?.display
-                    ?.valueString,
+            histology: condition.bodySite?.firstOrNull?.coding?.firstOrNull
+                ?.display?.valueString,
           );
         }
       }
@@ -541,16 +540,14 @@ class PatientExtractService {
       for (final coding in codings) {
         final code = coding.code?.valueString;
         final value = obs.valueCodeableConcept?.text?.valueString ??
-            obs.valueCodeableConcept?.coding?.firstOrNull?.display
-                ?.valueString;
+            obs.valueCodeableConcept?.coding?.firstOrNull?.display?.valueString;
         if (code == null || value == null) continue;
 
         switch (code) {
           // Stage group
           case '21908-9': // Pathological stage group
           case '21902-2': // Clinical stage group
-            final system =
-                code == '21908-9' ? 'pathological' : 'clinical';
+            final system = code == '21908-9' ? 'pathological' : 'clinical';
             staging.add(StagingInfo(stage: value, system: system));
           // T category
           case '21905-5': // Clinical T
@@ -633,7 +630,8 @@ class PatientExtractService {
             name: biomarkerCodes[code]!,
             loincCode: code,
             status: obs.valueCodeableConcept?.text?.valueString ??
-                obs.valueCodeableConcept?.coding?.firstOrNull?.display?.valueString,
+                obs.valueCodeableConcept?.coding?.firstOrNull?.display
+                    ?.valueString,
             value: obs.valueQuantity?.value?.valueDouble,
             unit: obs.valueQuantity?.unit?.valueString,
           ));
@@ -647,19 +645,18 @@ class PatientExtractService {
     final labs = <LabResult>[];
     for (final obs in observations) {
       final categories = obs.category ?? [];
-      final isLab = categories.any((cat) => cat.coding?.any(
-                (c) => c.code?.valueString == 'laboratory',
-              ) ??
+      final isLab = categories.any((cat) =>
+          cat.coding?.any(
+            (c) => c.code?.valueString == 'laboratory',
+          ) ??
           false);
 
       if (!isLab) continue;
 
-      final code =
-          obs.code.coding?.firstOrNull?.code?.valueString ?? '';
-      final display =
-          obs.code.coding?.firstOrNull?.display?.valueString ??
-              obs.code.text?.valueString ??
-              'Unknown';
+      final code = obs.code.coding?.firstOrNull?.code?.valueString ?? '';
+      final display = obs.code.coding?.firstOrNull?.display?.valueString ??
+          obs.code.text?.valueString ??
+          'Unknown';
 
       labs.add(LabResult(
         name: display,
@@ -683,7 +680,8 @@ class PatientExtractService {
           // ECOG
           final score = obs.valueInteger?.valueInt ??
               int.tryParse(
-                obs.valueCodeableConcept?.coding?.firstOrNull?.code?.valueString ??
+                obs.valueCodeableConcept?.coding?.firstOrNull?.code
+                        ?.valueString ??
                     '',
               );
           if (score != null) {
@@ -713,11 +711,13 @@ class PatientExtractService {
   ) {
     return requests.map((req) {
       final name = req.medicationCodeableConcept?.text?.valueString ??
-          req.medicationCodeableConcept?.coding?.firstOrNull?.display?.valueString ??
+          req.medicationCodeableConcept?.coding?.firstOrNull?.display
+              ?.valueString ??
           'Unknown medication';
       return MedicationInfo(
         name: name,
-        code: req.medicationCodeableConcept?.coding?.firstOrNull?.code?.valueString,
+        code: req
+            .medicationCodeableConcept?.coding?.firstOrNull?.code?.valueString,
         status: req.status.valueString,
       );
     }).toList();

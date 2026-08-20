@@ -8,15 +8,13 @@ const Map<String, LoincMapping> labLoincMappings = {
       LoincMapping('751-8', 'Absolute Neutrophil Count', 'cells/uL'),
   'neutrophil count':
       LoincMapping('751-8', 'Absolute Neutrophil Count', 'cells/uL'),
-  'neutrophils':
-      LoincMapping('751-8', 'Absolute Neutrophil Count', 'cells/uL'),
+  'neutrophils': LoincMapping('751-8', 'Absolute Neutrophil Count', 'cells/uL'),
   'wbc': LoincMapping('6690-2', 'White Blood Cell Count', 'cells/uL'),
   'white blood cell':
       LoincMapping('6690-2', 'White Blood Cell Count', 'cells/uL'),
   'white blood cell count':
       LoincMapping('6690-2', 'White Blood Cell Count', 'cells/uL'),
-  'leukocytes':
-      LoincMapping('6690-2', 'White Blood Cell Count', 'cells/uL'),
+  'leukocytes': LoincMapping('6690-2', 'White Blood Cell Count', 'cells/uL'),
   'platelets': LoincMapping('777-3', 'Platelet Count', 'cells/uL'),
   'platelet count': LoincMapping('777-3', 'Platelet Count', 'cells/uL'),
   'hemoglobin': LoincMapping('718-7', 'Hemoglobin', 'g/dL'),
@@ -53,8 +51,7 @@ const Map<String, LoincMapping> labLoincMappings = {
   'bilirubin': LoincMapping('1975-2', 'Total Bilirubin', 'mg/dL'),
   'tbili': LoincMapping('1975-2', 'Total Bilirubin', 'mg/dL'),
   'direct bilirubin': LoincMapping('1968-7', 'Direct Bilirubin', 'mg/dL'),
-  'alkaline phosphatase':
-      LoincMapping('6768-6', 'Alkaline Phosphatase', 'U/L'),
+  'alkaline phosphatase': LoincMapping('6768-6', 'Alkaline Phosphatase', 'U/L'),
   'alp': LoincMapping('6768-6', 'Alkaline Phosphatase', 'U/L'),
   'albumin': LoincMapping('1751-7', 'Albumin', 'g/dL'),
   'serum albumin': LoincMapping('1751-7', 'Albumin', 'g/dL'),

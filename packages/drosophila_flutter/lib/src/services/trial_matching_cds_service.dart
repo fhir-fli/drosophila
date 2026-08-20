@@ -24,11 +24,9 @@ class TrialMatchingCdsService {
         id: serviceId,
         prefetch: {
           'patient': 'Patient/{{context.patientId}}',
-          'conditions':
-              'Condition?patient={{context.patientId}}'
+          'conditions': 'Condition?patient={{context.patientId}}'
               '&clinical-status=active',
-          'observations':
-              'Observation?patient={{context.patientId}}'
+          'observations': 'Observation?patient={{context.patientId}}'
               '&category=laboratory'
               '&_sort=-date&_count=50',
         },
@@ -52,8 +50,7 @@ class TrialMatchingCdsService {
       return builder.build();
     }
 
-    final eligible =
-        viable.where((r) => r.verdict == MatchVerdict.met).length;
+    final eligible = viable.where((r) => r.verdict == MatchVerdict.met).length;
     final review =
         viable.where((r) => r.verdict == MatchVerdict.indeterminate).length;
 
@@ -70,8 +67,7 @@ class TrialMatchingCdsService {
       ..writeln('**Top match:** ${topTrial.trial.nctId} — '
           '${topTrial.trial.title}')
       ..writeln()
-      ..writeln(
-          'Score: ${(topTrial.score * 100).round()}% '
+      ..writeln('Score: ${(topTrial.score * 100).round()}% '
           '(${topTrial.metCount} met, '
           '${topTrial.indeterminateCount} indeterminate)');
 

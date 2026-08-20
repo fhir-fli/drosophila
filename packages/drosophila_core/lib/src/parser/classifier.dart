@@ -128,8 +128,7 @@ class CriterionClassifier {
     r'institutional\s+review\s+board|irb)\b',
   );
 
-  static bool _isComorbidity(String text) =>
-      _comorbidityPattern.hasMatch(text);
+  static bool _isComorbidity(String text) => _comorbidityPattern.hasMatch(text);
 
   static final _comorbidityPattern = RegExp(
     r'\b(?:autoimmune\s+disease|interstitial\s+lung|'

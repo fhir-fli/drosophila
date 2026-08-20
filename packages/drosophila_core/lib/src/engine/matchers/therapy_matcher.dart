@@ -23,12 +23,10 @@ class TherapyMatcher extends CriterionMatcher {
 
     // Check if specific therapies are mentioned
     if (value.therapyNames.isNotEmpty) {
-      final patientMeds = patient.medications
-          .map((m) => m.name.toLowerCase())
-          .toList();
-      final patientProcs = patient.procedures
-          .map((p) => p.name.toLowerCase())
-          .toList();
+      final patientMeds =
+          patient.medications.map((m) => m.name.toLowerCase()).toList();
+      final patientProcs =
+          patient.procedures.map((p) => p.name.toLowerCase()).toList();
       final allPatientTherapies = [...patientMeds, ...patientProcs];
 
       for (final therapy in value.therapyNames) {

@@ -125,8 +125,7 @@ class _TrialListScreenState extends State<TrialListScreen> {
                         result: result,
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
-                            builder: (_) =>
-                                TrialDetailScreen(result: result),
+                            builder: (_) => TrialDetailScreen(result: result),
                           ),
                         ),
                       );

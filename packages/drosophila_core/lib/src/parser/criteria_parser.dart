@@ -51,7 +51,8 @@ class CriteriaParser {
     } else if (category == CriterionCategory.consent) {
       // Consent criteria are skip/noise — mark with moderate confidence
       confidence = 0.8;
-      value = UnstructuredCriterion(normalizedText: raw.text.toLowerCase().trim());
+      value =
+          UnstructuredCriterion(normalizedText: raw.text.toLowerCase().trim());
     } else {
       confidence = 0.1;
     }

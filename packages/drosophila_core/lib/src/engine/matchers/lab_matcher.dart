@@ -62,7 +62,8 @@ class LabMatcher extends CriterionMatcher {
       criterion: criterion,
       verdict: effectiveMet ? MatchVerdict.met : MatchVerdict.notMet,
       patientValue: lab.toString(),
-      reason: '${value.displayName}: ${lab.value} ${value.comparator.symbol} ${value.value}',
+      reason:
+          '${value.displayName}: ${lab.value} ${value.comparator.symbol} ${value.value}',
     );
   }
 

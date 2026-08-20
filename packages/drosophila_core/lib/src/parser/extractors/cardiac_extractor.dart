@@ -24,8 +24,8 @@ class CardiacExtractor extends CriterionExtractor {
     // LVEF
     final lvefMatch = _lvefPattern.firstMatch(normalized);
     if (lvefMatch != null) {
-      final comp = _parseComparator(lvefMatch.group(1)) ??
-          Comparator.greaterOrEqual;
+      final comp =
+          _parseComparator(lvefMatch.group(1)) ?? Comparator.greaterOrEqual;
       final value = double.tryParse(lvefMatch.group(2)!);
       if (value != null) {
         labs.add(LabRequirement(
@@ -41,8 +41,8 @@ class CardiacExtractor extends CriterionExtractor {
     // QTc
     final qtcMatch = _qtcPattern.firstMatch(normalized);
     if (qtcMatch != null) {
-      final comp = _parseComparator(qtcMatch.group(1)) ??
-          Comparator.lessOrEqual;
+      final comp =
+          _parseComparator(qtcMatch.group(1)) ?? Comparator.lessOrEqual;
       final value = double.tryParse(qtcMatch.group(2)!);
       if (value != null) {
         labs.add(LabRequirement(

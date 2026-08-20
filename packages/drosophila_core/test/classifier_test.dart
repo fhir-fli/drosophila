@@ -10,7 +10,8 @@ void main() {
           CriterionCategory.demographics,
         );
         expect(
-          CriterionClassifier.classify('Patients must be 18 years of age or older'),
+          CriterionClassifier.classify(
+              'Patients must be 18 years of age or older'),
           CriterionCategory.demographics,
         );
         expect(
@@ -59,7 +60,8 @@ void main() {
           CriterionCategory.staging,
         );
         expect(
-          CriterionClassifier.classify('Locally advanced or metastatic disease'),
+          CriterionClassifier.classify(
+              'Locally advanced or metastatic disease'),
           CriterionCategory.staging,
         );
         expect(
@@ -110,7 +112,8 @@ void main() {
           CriterionCategory.priorTherapy,
         );
         expect(
-          CriterionClassifier.classify('Prior treatment with checkpoint inhibitor'),
+          CriterionClassifier.classify(
+              'Prior treatment with checkpoint inhibitor'),
           CriterionCategory.priorTherapy,
         );
         expect(
@@ -153,7 +156,8 @@ void main() {
           CriterionCategory.pregnancy,
         );
         expect(
-          CriterionClassifier.classify('Women of childbearing potential must use contraception'),
+          CriterionClassifier.classify(
+              'Women of childbearing potential must use contraception'),
           CriterionCategory.pregnancy,
         );
       });
@@ -162,11 +166,13 @@ void main() {
     group('consent', () {
       test('classifies consent criteria', () {
         expect(
-          CriterionClassifier.classify('Willing and able to provide informed consent'),
+          CriterionClassifier.classify(
+              'Willing and able to provide informed consent'),
           CriterionCategory.consent,
         );
         expect(
-          CriterionClassifier.classify('Ability to comply with study procedures'),
+          CriterionClassifier.classify(
+              'Ability to comply with study procedures'),
           CriterionCategory.consent,
         );
       });

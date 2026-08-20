@@ -42,7 +42,7 @@ class AgeExtractor extends CriterionExtractor {
       switch (comp) {
         case '>=' || '≥':
           minAge ??= value;
-        case '>' :
+        case '>':
           minAge ??= value + 1;
         case '<=' || '≤':
           maxAge ??= value;

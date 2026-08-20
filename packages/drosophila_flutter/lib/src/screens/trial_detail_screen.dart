@@ -18,12 +18,10 @@ class TrialDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final inclusion = result.criterionResults
-        .where((r) => !r.criterion.isExclusion)
-        .toList();
-    final exclusion = result.criterionResults
-        .where((r) => r.criterion.isExclusion)
-        .toList();
+    final inclusion =
+        result.criterionResults.where((r) => !r.criterion.isExclusion).toList();
+    final exclusion =
+        result.criterionResults.where((r) => r.criterion.isExclusion).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -107,8 +105,7 @@ class _HeaderSection extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color:
-                        Theme.of(context).colorScheme.primaryContainer,
+                    color: Theme.of(context).colorScheme.primaryContainer,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
@@ -116,9 +113,7 @@ class _HeaderSection extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: Theme.of(context)
-                          .colorScheme
-                          .onPrimaryContainer,
+                      color: Theme.of(context).colorScheme.onPrimaryContainer,
                     ),
                   ),
                 ),

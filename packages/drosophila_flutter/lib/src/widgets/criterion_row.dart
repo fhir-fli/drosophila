@@ -12,17 +12,17 @@ class CriterionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final (icon, iconColor) = switch (result.verdict) {
       MatchVerdict.met => (
-        Icons.check_circle_rounded,
-        DrosophilaColors.met,
-      ),
+          Icons.check_circle_rounded,
+          DrosophilaColors.met,
+        ),
       MatchVerdict.notMet => (
-        Icons.cancel_rounded,
-        DrosophilaColors.notMet,
-      ),
+          Icons.cancel_rounded,
+          DrosophilaColors.notMet,
+        ),
       MatchVerdict.indeterminate => (
-        Icons.help_rounded,
-        DrosophilaColors.indeterminate,
-      ),
+          Icons.help_rounded,
+          DrosophilaColors.indeterminate,
+        ),
     };
 
     return Padding(

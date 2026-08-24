@@ -4,3 +4,9 @@ publish_to: none
 environment:
   sdk: ^3.5.0
 
+
+# analysis_options.yaml here includes very_good_analysis, so the root has to
+# depend on it or the include cannot resolve and the whole tree analyses
+# unlinted from this directory (include_file_not_found).
+dev_dependencies:
+  very_good_analysis: ^6.0.0

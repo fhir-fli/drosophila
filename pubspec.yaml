@@ -9,4 +9,4 @@ environment:
 # depend on it or the include cannot resolve and the whole tree analyses
 # unlinted from this directory (include_file_not_found).
 dev_dependencies:
-  very_good_analysis: ^6.0.0
+  very_good_analysis: ^10.2.0

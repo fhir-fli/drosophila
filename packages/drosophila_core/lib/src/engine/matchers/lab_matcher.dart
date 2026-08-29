@@ -1,8 +1,8 @@
+import 'package:drosophila_core/src/engine/matchers/matcher.dart';
 import 'package:drosophila_core/src/models/criterion.dart';
 import 'package:drosophila_core/src/models/match_result.dart';
 import 'package:drosophila_core/src/models/patient_profile.dart';
 import 'package:drosophila_core/src/models/structured_value.dart';
-import 'package:drosophila_core/src/engine/matchers/matcher.dart';
 
 /// Matches laboratory value criteria against patient data.
 class LabMatcher extends CriterionMatcher {
@@ -63,7 +63,8 @@ class LabMatcher extends CriterionMatcher {
       verdict: effectiveMet ? MatchVerdict.met : MatchVerdict.notMet,
       patientValue: lab.toString(),
       reason:
-          '${value.displayName}: ${lab.value} ${value.comparator.symbol} ${value.value}',
+          '${value.displayName}: ${lab.value} '
+          '${value.comparator.symbol} ${value.value}',
     );
   }
 

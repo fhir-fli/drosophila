@@ -1,10 +1,9 @@
 import 'dart:convert';
 
+import 'package:drosophila_core/src/models/patient_profile.dart';
 import 'package:fhir_r4/fhir_r4.dart';
 import 'package:fhir_r4_at_rest/fhir_r4_at_rest.dart';
 import 'package:meta/meta.dart';
-
-import 'package:drosophila_core/src/models/patient_profile.dart';
 
 /// Extracts patient data from a FHIR server and builds a [PatientProfile].
 class PatientExtractService {
@@ -24,20 +23,22 @@ class PatientExtractService {
   Future<PatientProfile> buildProfile(String patientId) async {
     final base = Uri.parse(fhirBaseUrl);
 
-    // Fetch all resources in parallel
-    final results = await Future.wait([
-      _fetchPatient(base, patientId),
-      _fetchConditions(base, patientId),
-      _fetchObservations(base, patientId),
-      _fetchMedicationRequests(base, patientId),
-      _fetchProcedures(base, patientId),
-    ]);
+    // Started together, awaited individually. Future.wait over heterogeneous
+    // futures erases the element types to Object?, so every result had to be
+    // cast blind; a fetch returning something unexpected surfaced as a
+    // TypeError here rather than as the failure it was. This keeps the
+    // requests in flight at the same time and keeps the static types.
+    final patientRequest = _fetchPatient(base, patientId);
+    final conditionsRequest = _fetchConditions(base, patientId);
+    final observationsRequest = _fetchObservations(base, patientId);
+    final medicationsRequest = _fetchMedicationRequests(base, patientId);
+    final proceduresRequest = _fetchProcedures(base, patientId);
 
-    final patient = results[0] as Patient?;
-    final conditions = results[1] as List<Condition>;
-    final observations = results[2] as List<Observation>;
-    final medications = results[3] as List<MedicationRequest>;
-    final procedures = results[4] as List<Procedure>;
+    final patient = await patientRequest;
+    final conditions = await conditionsRequest;
+    final observations = await observationsRequest;
+    final medications = await medicationsRequest;
+    final procedures = await proceduresRequest;
 
     return _buildProfileFromResources(
       patientId: patientId,
@@ -591,7 +592,7 @@ class PatientExtractService {
           nCategory: n,
           mCategory: m,
           system: system,
-        ));
+        ),);
       }
     }
 
@@ -634,7 +635,7 @@ class PatientExtractService {
                     ?.valueString,
             value: obs.valueQuantity?.value?.valueDouble,
             unit: obs.valueQuantity?.unit?.valueString,
-          ));
+          ),);
         }
       }
     }
@@ -649,7 +650,7 @@ class PatientExtractService {
           cat.coding?.any(
             (c) => c.code?.valueString == 'laboratory',
           ) ??
-          false);
+          false,);
 
       if (!isLab) continue;
 
@@ -664,7 +665,7 @@ class PatientExtractService {
         value: obs.valueQuantity?.value?.valueDouble,
         unit: obs.valueQuantity?.unit?.valueString,
         dateTime: obs.effectiveDateTime?.valueDateTime,
-      ));
+      ),);
     }
     return labs;
   }
@@ -687,7 +688,6 @@ class PatientExtractService {
           if (score != null) {
             return PerformanceStatus(
               score: score,
-              system: PerformanceStatusSystem.ecog,
             );
           }
         }
@@ -768,7 +768,7 @@ class PatientExtractService {
                 (c) => c.code?.valueString == 'active',
               ) ??
               true,
-        ));
+        ),);
       }
     }
     return comorbidities;

@@ -1,10 +1,9 @@
 import 'dart:convert';
 
-import 'package:http/http.dart' as http;
-
 import 'package:drosophila_core/src/models/criterion.dart';
 import 'package:drosophila_core/src/models/trial_model.dart';
 import 'package:drosophila_core/src/parser/criteria_parser.dart';
+import 'package:http/http.dart' as http;
 
 /// Fetches clinical trials from ClinicalTrials.gov API v2.
 class TrialIngestService {
@@ -159,7 +158,7 @@ class TrialIngestService {
   /// Parse eligibility criteria free text into individual criteria.
   ///
   /// The text typically follows the pattern:
-  /// ```
+  /// ```text
   /// Inclusion Criteria:
   /// * criterion 1
   /// * criterion 2

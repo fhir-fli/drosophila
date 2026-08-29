@@ -1,8 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
-
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
+import 'package:flutter/material.dart';
 
 class ScoreRing extends StatelessWidget {
   const ScoreRing({
@@ -66,6 +65,7 @@ class _RingPainter extends CustomPainter {
     );
 
     // Score arc
+    // ignore: cascade_invocations
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
       -math.pi / 2,

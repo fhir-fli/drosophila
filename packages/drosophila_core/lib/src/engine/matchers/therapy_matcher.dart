@@ -1,8 +1,8 @@
+import 'package:drosophila_core/src/engine/matchers/matcher.dart';
 import 'package:drosophila_core/src/models/criterion.dart';
 import 'package:drosophila_core/src/models/match_result.dart';
 import 'package:drosophila_core/src/models/patient_profile.dart';
 import 'package:drosophila_core/src/models/structured_value.dart';
-import 'package:drosophila_core/src/engine/matchers/matcher.dart';
 
 /// Matches prior therapy criteria against patient data.
 class TherapyMatcher extends CriterionMatcher {

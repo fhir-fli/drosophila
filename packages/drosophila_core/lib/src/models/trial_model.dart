@@ -1,6 +1,5 @@
-import 'package:meta/meta.dart';
-
 import 'package:drosophila_core/src/models/criterion.dart';
+import 'package:meta/meta.dart';
 
 /// A parsed clinical trial with structured eligibility criteria.
 @immutable

@@ -10,6 +10,33 @@ class SmartLaunchService {
   SmartLaunchService({required this.config})
       : _client = SmartFhirClient(config: config);
 
+  /// Create a [SmartLaunchService] for standalone launch.
+  factory SmartLaunchService.forStandalone({
+    required String clientId,
+    required String fhirBaseUrl,
+    required Uri redirectUri,
+    List<String> scopes = const [
+      'patient/Patient.read',
+      'patient/Condition.read',
+      'patient/Observation.read',
+      'patient/MedicationRequest.read',
+      'patient/Procedure.read',
+    ],
+    bool enablePkce = true,
+    bool enableOpenId = true,
+  }) {
+    return SmartLaunchService(
+      config: SmartConfig(
+        clientId: clientId,
+        fhirBaseUrl: fhirBaseUrl.toFhirUri,
+        redirectUri: redirectUri,
+        scopes: scopes,
+        enablePkce: enablePkce,
+        enableOpenId: enableOpenId,
+      ),
+    );
+  }
+
   final SmartConfig config;
   final SmartFhirClient _client;
 
@@ -108,7 +135,7 @@ class SmartLaunchService {
       'patient/Condition.read',
       'patient/Observation.read',
       'patient/MedicationRequest.read',
-      'patient/Procedure.read'
+      'patient/Procedure.read',
     ],
     bool enablePkce = true,
     bool enableOpenId = true,
@@ -126,34 +153,6 @@ class SmartLaunchService {
         launchType: LaunchType.ehr,
         launchToken: launch,
         iss: iss,
-        scopes: scopes,
-        enablePkce: enablePkce,
-        enableOpenId: enableOpenId,
-      ),
-    );
-  }
-
-  /// Create a [SmartLaunchService] for standalone launch.
-  static SmartLaunchService forStandalone({
-    required String clientId,
-    required String fhirBaseUrl,
-    required Uri redirectUri,
-    List<String> scopes = const [
-      'patient/Patient.read',
-      'patient/Condition.read',
-      'patient/Observation.read',
-      'patient/MedicationRequest.read',
-      'patient/Procedure.read'
-    ],
-    bool enablePkce = true,
-    bool enableOpenId = true,
-  }) {
-    return SmartLaunchService(
-      config: SmartConfig(
-        clientId: clientId,
-        fhirBaseUrl: fhirBaseUrl.toFhirUri,
-        redirectUri: redirectUri,
-        launchType: LaunchType.standalone,
         scopes: scopes,
         enablePkce: enablePkce,
         enableOpenId: enableOpenId,

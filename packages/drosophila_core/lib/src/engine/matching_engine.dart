@@ -1,8 +1,3 @@
-import 'package:drosophila_core/src/models/criterion.dart';
-import 'package:drosophila_core/src/models/criterion_category.dart';
-import 'package:drosophila_core/src/models/match_result.dart';
-import 'package:drosophila_core/src/models/patient_profile.dart';
-import 'package:drosophila_core/src/models/trial_model.dart';
 import 'package:drosophila_core/src/engine/matchers/biomarker_matcher.dart';
 import 'package:drosophila_core/src/engine/matchers/demographic_matcher.dart';
 import 'package:drosophila_core/src/engine/matchers/ecog_matcher.dart';
@@ -12,6 +7,11 @@ import 'package:drosophila_core/src/engine/matchers/matcher.dart';
 import 'package:drosophila_core/src/engine/matchers/staging_matcher.dart';
 import 'package:drosophila_core/src/engine/matchers/therapy_matcher.dart';
 import 'package:drosophila_core/src/engine/scoring.dart';
+import 'package:drosophila_core/src/models/criterion.dart';
+import 'package:drosophila_core/src/models/criterion_category.dart';
+import 'package:drosophila_core/src/models/match_result.dart';
+import 'package:drosophila_core/src/models/patient_profile.dart';
+import 'package:drosophila_core/src/models/trial_model.dart';
 
 /// Evaluates all criteria for a patient-trial pair.
 class MatchingEngine {

@@ -1,7 +1,6 @@
-import 'package:meta/meta.dart';
-
 import 'package:drosophila_core/src/models/criterion_category.dart';
 import 'package:drosophila_core/src/models/structured_value.dart';
+import 'package:meta/meta.dart';
 
 /// A raw eligibility criterion as extracted from a FHIR Group resource.
 @immutable
@@ -14,7 +13,8 @@ class RawCriterion {
   /// The original free text from Group.characteristic.valueCodeableConcept.text
   final String text;
 
-  /// Whether this is an exclusion criterion (from Group.characteristic.exclude).
+  /// Whether this is an exclusion criterion, from
+  /// `Group.characteristic.exclude`.
   final bool isExclusion;
 
   @override
@@ -53,5 +53,6 @@ class StructuredCriterion {
   @override
   String toString() =>
       '${isExclusion ? "EXCLUDE" : "INCLUDE"} [${category.name}] '
-      '${structuredValue ?? rawText} (${(confidence * 100).toStringAsFixed(0)}%)';
+      '${structuredValue ?? rawText} '
+      '(${(confidence * 100).toStringAsFixed(0)}%)';
 }

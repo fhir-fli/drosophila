@@ -1,4 +1,5 @@
 /// Standard AJCC/TNM staging values and their normalized forms.
+library;
 
 /// Maps free-text stage mentions to normalized stage strings.
 const Map<String, String> stageNormalization = {

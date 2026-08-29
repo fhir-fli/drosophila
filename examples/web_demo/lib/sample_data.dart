@@ -1,7 +1,7 @@
 import 'package:drosophila_core/drosophila_core.dart';
 
 /// Sample patient profiles for demo mode.
-final samplePatients = {
+final Map<String, PatientProfile> samplePatients = {
   'Maria Santos': _mariaSantos,
   'James Chen': _jamesChen,
   'Aisha Williams': _aishaWilliams,
@@ -19,37 +19,55 @@ const _mariaSantos = PatientProfile(
   ),
   staging: [
     StagingInfo(
-        stage: 'Stage IIIA',
-        tCategory: 'T2',
-        nCategory: 'N2',
-        mCategory: 'M0',
-        system: 'AJCC'),
+      stage: 'Stage IIIA',
+      tCategory: 'T2',
+      nCategory: 'N2',
+      mCategory: 'M0',
+      system: 'AJCC',
+    ),
   ],
   biomarkers: [
     BiomarkerResult(name: 'HER2', loincCode: '85319-2', status: 'positive'),
     BiomarkerResult(
-        name: 'Estrogen Receptor', loincCode: '85337-4', status: 'positive'),
+      name: 'Estrogen Receptor',
+      loincCode: '85337-4',
+      status: 'positive',
+    ),
     BiomarkerResult(
-        name: 'Progesterone Receptor',
-        loincCode: '85339-0',
-        status: 'positive'),
+      name: 'Progesterone Receptor',
+      loincCode: '85339-0',
+      status: 'positive',
+    ),
     BiomarkerResult(name: 'PD-L1', loincCode: '85147-7', value: 45, unit: '%'),
   ],
   labResults: [
     LabResult(name: 'ANC', loincCode: '751-8', value: 2500, unit: 'cells/uL'),
     LabResult(
-        name: 'Hemoglobin', loincCode: '718-7', value: 11.2, unit: 'g/dL'),
+      name: 'Hemoglobin',
+      loincCode: '718-7',
+      value: 11.2,
+      unit: 'g/dL',
+    ),
     LabResult(
-        name: 'Platelets', loincCode: '777-3', value: 195000, unit: 'cells/uL'),
+      name: 'Platelets',
+      loincCode: '777-3',
+      value: 195000,
+      unit: 'cells/uL',
+    ),
     LabResult(
-        name: 'Creatinine', loincCode: '2160-0', value: 0.9, unit: 'mg/dL'),
+      name: 'Creatinine',
+      loincCode: '2160-0',
+      value: 0.9,
+      unit: 'mg/dL',
+    ),
     LabResult(name: 'ALT', loincCode: '1742-6', value: 28, unit: 'U/L'),
     LabResult(name: 'AST', loincCode: '1920-8', value: 24, unit: 'U/L'),
     LabResult(
-        name: 'Total Bilirubin',
-        loincCode: '1975-2',
-        value: 0.8,
-        unit: 'mg/dL'),
+      name: 'Total Bilirubin',
+      loincCode: '1975-2',
+      value: 0.8,
+      unit: 'mg/dL',
+    ),
   ],
   performanceStatus: PerformanceStatus(score: 1),
   medications: [
@@ -74,11 +92,12 @@ const _jamesChen = PatientProfile(
   ),
   staging: [
     StagingInfo(
-        stage: 'Stage IV',
-        tCategory: 'T3',
-        nCategory: 'N2',
-        mCategory: 'M1a',
-        system: 'AJCC'),
+      stage: 'Stage IV',
+      tCategory: 'T3',
+      nCategory: 'N2',
+      mCategory: 'M1a',
+      system: 'AJCC',
+    ),
   ],
   biomarkers: [
     BiomarkerResult(name: 'EGFR', status: 'positive'),
@@ -88,11 +107,23 @@ const _jamesChen = PatientProfile(
   labResults: [
     LabResult(name: 'ANC', loincCode: '751-8', value: 3200, unit: 'cells/uL'),
     LabResult(
-        name: 'Hemoglobin', loincCode: '718-7', value: 13.1, unit: 'g/dL'),
+      name: 'Hemoglobin',
+      loincCode: '718-7',
+      value: 13.1,
+      unit: 'g/dL',
+    ),
     LabResult(
-        name: 'Platelets', loincCode: '777-3', value: 220000, unit: 'cells/uL'),
+      name: 'Platelets',
+      loincCode: '777-3',
+      value: 220000,
+      unit: 'cells/uL',
+    ),
     LabResult(
-        name: 'Creatinine', loincCode: '2160-0', value: 1.1, unit: 'mg/dL'),
+      name: 'Creatinine',
+      loincCode: '2160-0',
+      value: 1.1,
+      unit: 'mg/dL',
+    ),
   ],
   performanceStatus: PerformanceStatus(score: 1),
   medications: [
@@ -116,29 +147,46 @@ const _aishaWilliams = PatientProfile(
   ),
   staging: [
     StagingInfo(
-        stage: 'Stage IIB',
-        tCategory: 'T2',
-        nCategory: 'N1',
-        mCategory: 'M0',
-        system: 'AJCC'),
+      stage: 'Stage IIB',
+      tCategory: 'T2',
+      nCategory: 'N1',
+      mCategory: 'M0',
+      system: 'AJCC',
+    ),
   ],
   biomarkers: [
     BiomarkerResult(name: 'HER2', loincCode: '85319-2', status: 'negative'),
     BiomarkerResult(
-        name: 'Estrogen Receptor', loincCode: '85337-4', status: 'negative'),
+      name: 'Estrogen Receptor',
+      loincCode: '85337-4',
+      status: 'negative',
+    ),
     BiomarkerResult(
-        name: 'Progesterone Receptor',
-        loincCode: '85339-0',
-        status: 'negative'),
+      name: 'Progesterone Receptor',
+      loincCode: '85339-0',
+      status: 'negative',
+    ),
   ],
   labResults: [
     LabResult(name: 'ANC', loincCode: '751-8', value: 4100, unit: 'cells/uL'),
     LabResult(
-        name: 'Hemoglobin', loincCode: '718-7', value: 12.8, unit: 'g/dL'),
+      name: 'Hemoglobin',
+      loincCode: '718-7',
+      value: 12.8,
+      unit: 'g/dL',
+    ),
     LabResult(
-        name: 'Platelets', loincCode: '777-3', value: 310000, unit: 'cells/uL'),
+      name: 'Platelets',
+      loincCode: '777-3',
+      value: 310000,
+      unit: 'cells/uL',
+    ),
     LabResult(
-        name: 'Creatinine', loincCode: '2160-0', value: 0.7, unit: 'mg/dL'),
+      name: 'Creatinine',
+      loincCode: '2160-0',
+      value: 0.7,
+      unit: 'mg/dL',
+    ),
     LabResult(name: 'ALT', loincCode: '1742-6', value: 19, unit: 'U/L'),
     LabResult(name: 'AST', loincCode: '1920-8', value: 22, unit: 'U/L'),
   ],

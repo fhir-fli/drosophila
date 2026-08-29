@@ -1,4 +1,5 @@
 /// Shared text normalization and regex patterns for criteria parsing.
+library;
 
 /// Normalize criterion text for matching.
 String normalizeText(String text) {
@@ -22,7 +23,7 @@ String normalizeText(String text) {
 final numericPattern = RegExp(r'(\d+(?:\.\d+)?)');
 
 /// Matches comparators: >=, <=, >, <, =
-final comparatorPattern = RegExp(r'(>=|<=|>(?!=)|<(?!=)|=)');
+final comparatorPattern = RegExp('(>=|<=|>(?!=)|<(?!=)|=)');
 
 /// Matches a comparator followed by a number.
 final comparatorValuePattern = RegExp(

@@ -1,6 +1,6 @@
 import 'package:drosophila_core/src/models/structured_value.dart';
-import 'package:drosophila_core/src/parser/text_patterns.dart';
 import 'package:drosophila_core/src/parser/extractors/extractor.dart';
+import 'package:drosophila_core/src/parser/text_patterns.dart';
 
 /// Extracts cardiac function requirements from criterion text.
 class CardiacExtractor extends CriterionExtractor {
@@ -34,7 +34,7 @@ class CardiacExtractor extends CriterionExtractor {
           comparator: comp,
           value: value,
           unit: '%',
-        ));
+        ),);
       }
     }
 
@@ -51,7 +51,7 @@ class CardiacExtractor extends CriterionExtractor {
           comparator: comp,
           value: value,
           unit: 'ms',
-        ));
+        ),);
       }
     }
 

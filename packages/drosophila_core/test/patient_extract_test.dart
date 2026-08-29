@@ -126,7 +126,7 @@ void main() {
         );
         expect(
           PatientExtractService.isSnomedCancer(
-              '38341003', null), // hypertension
+              '38341003', null,), // hypertension
           isFalse,
         );
       });
@@ -247,7 +247,6 @@ void main() {
         expect(
           const PerformanceStatus(
             score: 2,
-            system: PerformanceStatusSystem.ecog,
           ).ecogEquivalent,
           2,
         );

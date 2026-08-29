@@ -1,7 +1,7 @@
 import 'package:drosophila_core/src/mappings/loinc_mappings.dart';
 import 'package:drosophila_core/src/models/structured_value.dart';
-import 'package:drosophila_core/src/parser/text_patterns.dart';
 import 'package:drosophila_core/src/parser/extractors/extractor.dart';
+import 'package:drosophila_core/src/parser/text_patterns.dart';
 
 /// Extracts laboratory value requirements from criterion text.
 class LabExtractor extends CriterionExtractor {

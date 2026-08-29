@@ -1,7 +1,7 @@
 import 'package:drosophila_core/src/mappings/staging_mappings.dart';
 import 'package:drosophila_core/src/models/structured_value.dart';
-import 'package:drosophila_core/src/parser/text_patterns.dart';
 import 'package:drosophila_core/src/parser/extractors/extractor.dart';
+import 'package:drosophila_core/src/parser/text_patterns.dart';
 
 /// Extracts cancer staging requirements from criterion text.
 class StagingExtractor extends CriterionExtractor {

@@ -1,8 +1,8 @@
+import 'package:drosophila_core/src/engine/matchers/matcher.dart';
 import 'package:drosophila_core/src/models/criterion.dart';
 import 'package:drosophila_core/src/models/match_result.dart';
 import 'package:drosophila_core/src/models/patient_profile.dart';
 import 'package:drosophila_core/src/models/structured_value.dart';
-import 'package:drosophila_core/src/engine/matchers/matcher.dart';
 
 /// Matches demographic criteria (age, sex) against patient data.
 class DemographicMatcher extends CriterionMatcher {
@@ -51,8 +51,8 @@ class DemographicMatcher extends CriterionMatcher {
       verdict: met ? MatchVerdict.met : MatchVerdict.notMet,
       patientValue: 'Age $age',
       reason: met
-          ? 'Age $age is within range ${range.toString()}'
-          : 'Age $age is outside range ${range.toString()}',
+          ? 'Age $age is within range $range'
+          : 'Age $age is outside range $range',
     );
   }
 }

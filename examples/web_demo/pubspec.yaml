@@ -21,9 +21,9 @@ flutter:
   uses-material-design: true
 
 dev_dependencies:
-  very_good_analysis: ^10.2.0
   flutter_test:
     sdk: flutter
+  very_good_analysis: ^10.2.0
 
 dependency_overrides:
   drosophila_core:

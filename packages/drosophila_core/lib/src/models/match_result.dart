@@ -1,7 +1,6 @@
-import 'package:meta/meta.dart';
-
 import 'package:drosophila_core/src/models/criterion.dart';
 import 'package:drosophila_core/src/models/trial_model.dart';
+import 'package:meta/meta.dart';
 
 /// Verdict for a criterion or overall trial match.
 enum MatchVerdict {
@@ -73,5 +72,6 @@ class TrialMatchResult {
   @override
   String toString() =>
       '${trial.title}: ${verdict.name} (score: ${score.toStringAsFixed(2)}) '
-      '[met: $metCount, notMet: $notMetCount, indeterminate: $indeterminateCount]';
+      '[met: $metCount, notMet: $notMetCount, '
+      'indeterminate: $indeterminateCount]';
 }

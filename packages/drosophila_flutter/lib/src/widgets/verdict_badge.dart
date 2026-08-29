@@ -1,7 +1,6 @@
 import 'package:drosophila_core/drosophila_core.dart';
-import 'package:flutter/material.dart';
-
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
+import 'package:flutter/material.dart';
 
 class VerdictBadge extends StatelessWidget {
   const VerdictBadge({required this.verdict, super.key});

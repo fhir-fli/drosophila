@@ -1,13 +1,13 @@
 import 'package:drosophila_core/src/mappings/biomarker_mappings.dart';
 import 'package:drosophila_core/src/models/structured_value.dart';
-import 'package:drosophila_core/src/parser/text_patterns.dart';
 import 'package:drosophila_core/src/parser/extractors/extractor.dart';
+import 'package:drosophila_core/src/parser/text_patterns.dart';
 
 /// Extracts biomarker requirements from criterion text.
 class BiomarkerExtractor extends CriterionExtractor {
   static final _statusPattern = RegExp(
     r'\b(positive|negative|amplified|non-?amplified|overexpress\w*|'
-    r'wild[- ]?type|mutant|mutated|deficient|proficient|'
+    'wild[- ]?type|mutant|mutated|deficient|proficient|'
     r'high|low|intermediate|stable|unstable)\b',
     caseSensitive: false,
   );
@@ -21,7 +21,7 @@ class BiomarkerExtractor extends CriterionExtractor {
     final normalized = normalizeText(text);
 
     // Handle triple-negative
-    if (RegExp(r'triple[- ]?negative', caseSensitive: false)
+    if (RegExp('triple[- ]?negative', caseSensitive: false)
         .hasMatch(normalized)) {
       return const BiomarkerRequirement(
         biomarkerName: 'Triple Negative',

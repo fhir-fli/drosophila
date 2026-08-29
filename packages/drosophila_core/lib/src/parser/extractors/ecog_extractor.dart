@@ -1,6 +1,6 @@
 import 'package:drosophila_core/src/models/structured_value.dart';
-import 'package:drosophila_core/src/parser/text_patterns.dart';
 import 'package:drosophila_core/src/parser/extractors/extractor.dart';
+import 'package:drosophila_core/src/parser/text_patterns.dart';
 
 /// Extracts ECOG/Karnofsky performance status requirements.
 class EcogExtractor extends CriterionExtractor {
@@ -61,7 +61,7 @@ class EcogExtractor extends CriterionExtractor {
           case '<':
             return EcogRequirement(maxScore: score - 1);
           case '>=' || '≥':
-            return EcogRequirement(maxScore: 4);
+            return const EcogRequirement(maxScore: 4);
           case '=':
             return EcogRequirement(maxScore: score);
           default:

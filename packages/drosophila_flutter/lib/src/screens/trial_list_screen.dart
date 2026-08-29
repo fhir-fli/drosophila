@@ -1,9 +1,8 @@
 import 'package:drosophila_core/drosophila_core.dart';
-import 'package:flutter/material.dart';
-
 import 'package:drosophila_flutter/src/screens/trial_detail_screen.dart';
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
 import 'package:drosophila_flutter/src/widgets/trial_card.dart';
+import 'package:flutter/material.dart';
 
 enum TrialFilter { all, eligible, review }
 

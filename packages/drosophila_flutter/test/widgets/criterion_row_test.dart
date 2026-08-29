@@ -6,8 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('CriterionRow', () {
     testWidgets('shows criterion text', (tester) async {
-      final result = CriterionMatchResult(
-        criterion: const StructuredCriterion(
+      const result = CriterionMatchResult(
+        criterion: StructuredCriterion(
           rawText: 'Age >= 18 years',
           category: CriterionCategory.demographics,
           isExclusion: false,
@@ -18,15 +18,15 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
+        const MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
       );
 
       expect(find.text('Age >= 18 years'), findsOneWidget);
     });
 
     testWidgets('shows patient value and reason', (tester) async {
-      final result = CriterionMatchResult(
-        criterion: const StructuredCriterion(
+      const result = CriterionMatchResult(
+        criterion: StructuredCriterion(
           rawText: 'ECOG 0-2',
           category: CriterionCategory.performanceStatus,
           isExclusion: false,
@@ -37,7 +37,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
+        const MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
       );
 
       expect(find.textContaining('Patient: ECOG 1'), findsOneWidget);
@@ -45,8 +45,8 @@ void main() {
     });
 
     testWidgets('shows check icon for met', (tester) async {
-      final result = CriterionMatchResult(
-        criterion: const StructuredCriterion(
+      const result = CriterionMatchResult(
+        criterion: StructuredCriterion(
           rawText: 'Age >= 18',
           category: CriterionCategory.demographics,
           isExclusion: false,
@@ -55,15 +55,15 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
+        const MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
       );
 
       expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
     });
 
     testWidgets('shows cancel icon for notMet', (tester) async {
-      final result = CriterionMatchResult(
-        criterion: const StructuredCriterion(
+      const result = CriterionMatchResult(
+        criterion: StructuredCriterion(
           rawText: 'Age < 75',
           category: CriterionCategory.demographics,
           isExclusion: false,
@@ -73,15 +73,15 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
+        const MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
       );
 
       expect(find.byIcon(Icons.cancel_rounded), findsOneWidget);
     });
 
     testWidgets('shows help icon for indeterminate', (tester) async {
-      final result = CriterionMatchResult(
-        criterion: const StructuredCriterion(
+      const result = CriterionMatchResult(
+        criterion: StructuredCriterion(
           rawText: 'No prior autoimmune disease',
           category: CriterionCategory.comorbidities,
           isExclusion: true,
@@ -91,7 +91,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
+        const MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
       );
 
       expect(find.byIcon(Icons.help_rounded), findsOneWidget);

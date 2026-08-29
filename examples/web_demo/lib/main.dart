@@ -1,8 +1,8 @@
+import 'dart:async';
 import 'package:drosophila_core/drosophila_core.dart';
 import 'package:drosophila_flutter/drosophila_flutter.dart';
+import 'package:drosophila_web_demo/sample_data.dart';
 import 'package:flutter/material.dart';
-
-import 'sample_data.dart';
 
 void main() {
   runApp(const DrosophilaWebDemo());
@@ -235,6 +235,10 @@ class _DemoMatchingScreen extends StatefulWidget {
 
 class _DemoMatchingScreenState extends State<_DemoMatchingScreen> {
   late final MatchingSession _session;
+  // Nullable on purpose, not late: null means the results have not
+  // arrived, which the build reads. `late` would turn that state into a
+  // LateInitializationError on the first frame.
+  // ignore: use_late_for_private_fields_and_variables
   List<TrialMatchResult>? _results;
   String? _error;
   bool _loading = true;
@@ -243,7 +247,8 @@ class _DemoMatchingScreenState extends State<_DemoMatchingScreen> {
   void initState() {
     super.initState();
     _session = MatchingSession.create();
-    _loadTrials();
+    // initState cannot await; the load reports its outcome into state.
+    unawaited(_loadTrials());
   }
 
   Future<void> _loadTrials() async {
@@ -315,11 +320,16 @@ class _DemoMatchingScreenState extends State<_DemoMatchingScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.error_outline,
-                    size: 48, color: DrosophilaColors.notMet),
+                const Icon(
+                  Icons.error_outline,
+                  size: 48,
+                  color: DrosophilaColors.notMet,
+                ),
                 const SizedBox(height: 12),
-                Text('Failed to load trials',
-                    style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  'Failed to load trials',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 Text(
                   _error!,

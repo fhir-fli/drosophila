@@ -18,7 +18,7 @@ class MatchingSession {
         _engine = engine;
 
   /// Create a new matching session.
-  static MatchingSession create({
+  factory MatchingSession.create({
     TrialIngestService? ingestService,
     TrialStoreService? storeService,
     MatchingEngine? engine,

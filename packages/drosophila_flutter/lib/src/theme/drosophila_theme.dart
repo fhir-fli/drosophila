@@ -21,7 +21,6 @@ ThemeData drosophilaTheme() {
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
       seedColor: const Color(0xFF1565C0),
-      brightness: Brightness.light,
     ),
     scaffoldBackgroundColor: DrosophilaColors.surface,
     appBarTheme: const AppBarTheme(

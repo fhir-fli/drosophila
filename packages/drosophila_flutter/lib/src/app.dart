@@ -1,8 +1,9 @@
-import 'package:drosophila_core/drosophila_core.dart';
-import 'package:flutter/material.dart';
+import 'dart:async';
 
+import 'package:drosophila_core/drosophila_core.dart';
 import 'package:drosophila_flutter/src/screens/trial_list_screen.dart';
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
+import 'package:flutter/material.dart';
 
 /// Root widget for the Drosophila SMART on FHIR app.
 ///
@@ -58,6 +59,10 @@ class _DrosophilaHome extends StatefulWidget {
 
 class _DrosophilaHomeState extends State<_DrosophilaHome> {
   late final MatchingSession _session;
+  // Nullable on purpose, not late: null means the results have not
+  // arrived, which the build reads. `late` would turn that state into a
+  // LateInitializationError on the first frame.
+  // ignore: use_late_for_private_fields_and_variables
   List<TrialMatchResult>? _results;
   String? _error;
   bool _loading = true;
@@ -66,7 +71,8 @@ class _DrosophilaHomeState extends State<_DrosophilaHome> {
   void initState() {
     super.initState();
     _session = widget.session ?? MatchingSession.create();
-    _loadTrials();
+    // initState cannot await; the load reports its own outcome into state.
+    unawaited(_loadTrials());
   }
 
   Future<void> _loadTrials() async {
@@ -81,15 +87,16 @@ class _DrosophilaHomeState extends State<_DrosophilaHome> {
         pageSize: 20,
       );
       final results = _session.matchPatient(widget.patient);
-      setState(() {
-        _results = results;
-        _loading = false;
-      });
+      if (!mounted) return;
+      setState(() => _results = results);
     } on Exception catch (e) {
-      setState(() {
-        _error = e.toString();
-        _loading = false;
-      });
+      if (!mounted) return;
+      setState(() => _error = e.toString());
+    } finally {
+      // In a finally rather than in each branch: `on Exception` does not catch
+      // an Error, and anything that escaped left _loading true, so the screen
+      // showed a spinner for ever with nothing to read and nothing to retry.
+      if (mounted) setState(() => _loading = false);
     }
   }
 

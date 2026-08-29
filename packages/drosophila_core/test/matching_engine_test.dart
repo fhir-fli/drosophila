@@ -216,11 +216,11 @@ void main() {
           ),
         ],
       );
-      final trial2 = TrialModel(
+      const trial2 = TrialModel(
         nctId: 'NCT00000002',
         title: 'Test Trial 2',
         inclusionCriteria: [
-          const StructuredCriterion(
+          StructuredCriterion(
             rawText: 'Age ≥50 years',
             category: CriterionCategory.demographics,
             isExclusion: false,
@@ -345,8 +345,8 @@ void main() {
 
     test('scores all met as 1.0', () {
       final results = [
-        CriterionMatchResult(
-          criterion: const StructuredCriterion(
+        const CriterionMatchResult(
+          criterion: StructuredCriterion(
             rawText: 'test',
             category: CriterionCategory.demographics,
             isExclusion: false,

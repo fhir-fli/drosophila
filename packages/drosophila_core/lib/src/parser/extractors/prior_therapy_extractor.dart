@@ -1,6 +1,6 @@
 import 'package:drosophila_core/src/models/structured_value.dart';
-import 'package:drosophila_core/src/parser/text_patterns.dart';
 import 'package:drosophila_core/src/parser/extractors/extractor.dart';
+import 'package:drosophila_core/src/parser/text_patterns.dart';
 
 /// Extracts prior therapy requirements from criterion text.
 class PriorTherapyExtractor extends CriterionExtractor {
@@ -19,9 +19,9 @@ class PriorTherapyExtractor extends CriterionExtractor {
     r'\b(chemotherapy|immunotherapy|radiation(?:\s+therapy)?|'
     r'endocrine\s+therapy|hormonal?\s+therapy|targeted\s+therapy|'
     r'anti-?pd-?[l1]|checkpoint\s+inhibitor|'
-    r'platinum(?:-based)?|anthracycline|taxane|'
-    r'fluoropyrimidine|capecitabine|docetaxel|paclitaxel|'
-    r'carboplatin|cisplatin|gemcitabine|pembrolizumab|'
+    'platinum(?:-based)?|anthracycline|taxane|'
+    'fluoropyrimidine|capecitabine|docetaxel|paclitaxel|'
+    'carboplatin|cisplatin|gemcitabine|pembrolizumab|'
     r'nivolumab|atezolizumab|trastuzumab|bevacizumab)\b',
     caseSensitive: false,
   );
@@ -29,7 +29,7 @@ class PriorTherapyExtractor extends CriterionExtractor {
   static final _timingPattern = RegExp(
     r'\b(within\s+\d+\s+(?:days?|weeks?|months?)|'
     r'(?:at\s+least|>=|≥)\s+\d+\s+(?:days?|weeks?|months?)\s+'
-    r'(?:since|after|from|before)|'
+    '(?:since|after|from|before)|'
     r'prior(?:\s+to)?|previous(?:ly)?|'
     r'(?:\d+)\s+(?:half-?lives?))\b',
     caseSensitive: false,

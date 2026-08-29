@@ -70,7 +70,8 @@ class CriteriaParser {
   List<StructuredCriterion> parseAll(List<RawCriterion> criteria) =>
       criteria.map(parseCriterion).toList();
 
-  /// Assign confidence based on the type and completeness of the extracted value.
+  /// Assign confidence based on the type and completeness of the extracted
+  /// value.
   double _confidenceForValue(StructuredValue value) {
     return switch (value) {
       AgeRange() => 0.95,

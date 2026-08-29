@@ -1,7 +1,8 @@
 import 'package:drosophila_core/src/models/criterion_category.dart';
 import 'package:drosophila_core/src/parser/text_patterns.dart';
 
-/// Classifies free-text eligibility criteria into categories using regex patterns.
+/// Classifies free-text eligibility criteria into categories using regex
+/// patterns.
 class CriterionClassifier {
   /// Classify the given criterion text into a category.
   static CriterionCategory classify(String text) {
@@ -44,7 +45,7 @@ class CriterionClassifier {
 
   static final _labPattern = RegExp(
     r'\b(?:anc|absolute\s+neutrophil|wbc|white\s+blood|platelet|hemoglobin|'
-    r'hgb|hematocrit|hct|creatinine|crcl|gfr|egfr|bun|alt|sgpt|ast|sgot|'
+    'hgb|hematocrit|hct|creatinine|crcl|gfr|egfr|bun|alt|sgpt|ast|sgot|'
     r'bilirubin|alkaline\s+phosphatase|alp|albumin|inr|pt\b|ptt|aptt|'
     r'ldh|lactate\s+dehydrogenase|tsh|potassium|sodium|calcium|magnesium|'
     r'phosphorus|glucose|hba1c|hemoglobin\s+a1c|lymphocyte|alc|'
@@ -68,7 +69,7 @@ class CriterionClassifier {
     r'pd-?l1|msi|microsatellite|mmr|mismatch\s+repair|'
     r'tmb|tumor\s+mutational|brca[12]?|kras|egfr\s+(?:mut|exon)|'
     r'braf|alk\s+(?:rearrang|fusion|positive|negative)|'
-    r'ros1|ntrk|pik3ca|'
+    'ros1|ntrk|pik3ca|'
     r'(?:triple|hormone\s+receptor)\s*[-\s]?\s*(?:positive|negative)|'
     r'(?:er|pr|her2)[+\-/])\b',
   );

@@ -1,7 +1,7 @@
+import 'package:drosophila_core/src/engine/matchers/matcher.dart';
 import 'package:drosophila_core/src/models/criterion.dart';
 import 'package:drosophila_core/src/models/match_result.dart';
 import 'package:drosophila_core/src/models/patient_profile.dart';
-import 'package:drosophila_core/src/engine/matchers/matcher.dart';
 
 /// Generic matcher for unstructured or unsupported criterion categories.
 ///

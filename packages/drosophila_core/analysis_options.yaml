@@ -1,7 +1,24 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 include: package:very_good_analysis/analysis_options.yaml
 
 linter:
   rules:
+    # public_member_api_docs is export-blind: it flags every non-underscore
+    # member under lib/ INCLUDING lib/src/, which Dart's package-layout spec
+    # defines as private implementation, not part of the public API. All 189
+    # it reported here were under lib/src/, 130 in core and 59 in flutter;
+    # none was in an exported barrel. The rule's own SDK source carries a
+    # maintainer TODO to become aware of a package's real API surface. Same
+    # call as cql, scarab and katydid.
+    public_member_api_docs: false
     avoid_positional_boolean_parameters: false
     always_put_required_named_parameters_first: false
     document_ignores: false

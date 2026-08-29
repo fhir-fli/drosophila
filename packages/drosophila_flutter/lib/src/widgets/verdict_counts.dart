@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
+import 'package:flutter/material.dart';
 
 class VerdictCounts extends StatelessWidget {
   const VerdictCounts({

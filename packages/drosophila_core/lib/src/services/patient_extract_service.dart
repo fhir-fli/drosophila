@@ -64,8 +64,9 @@ class PatientExtractService {
         final resource = Resource.fromJson(json);
         if (resource is Patient) return resource;
       }
-    } catch (_) {
-      // Return null if patient not found
+    } on Object catch (_) {
+      // The server's reply and JSON are not ours: whatever the request or the
+      // model rejects means no patient.
     }
     return null;
   }
@@ -89,8 +90,9 @@ class PatientExtractService {
               .toList();
         }
       }
-    } catch (_) {
-      // Return empty on error
+    } on Object catch (_) {
+      // The server's reply and JSON are not ours: whatever the request or the
+      // model rejects is an empty result.
     }
     return [];
   }
@@ -119,8 +121,9 @@ class PatientExtractService {
               .toList();
         }
       }
-    } catch (_) {
-      // Return empty on error
+    } on Object catch (_) {
+      // The server's reply and JSON are not ours: whatever the request or the
+      // model rejects is an empty result.
     }
     return [];
   }
@@ -147,8 +150,9 @@ class PatientExtractService {
               .toList();
         }
       }
-    } catch (_) {
-      // Return empty on error
+    } on Object catch (_) {
+      // The server's reply and JSON are not ours: whatever the request or the
+      // model rejects is an empty result.
     }
     return [];
   }
@@ -175,8 +179,9 @@ class PatientExtractService {
               .toList();
         }
       }
-    } catch (_) {
-      // Return empty on error
+    } on Object catch (_) {
+      // The server's reply and JSON are not ours: whatever the request or the
+      // model rejects is an empty result.
     }
     return [];
   }
@@ -587,12 +592,14 @@ class PatientExtractService {
           system: system,
         );
       } else {
-        staging.add(StagingInfo(
-          tCategory: t,
-          nCategory: n,
-          mCategory: m,
-          system: system,
-        ),);
+        staging.add(
+          StagingInfo(
+            tCategory: t,
+            nCategory: n,
+            mCategory: m,
+            system: system,
+          ),
+        );
       }
     }
 
@@ -627,15 +634,17 @@ class PatientExtractService {
       for (final coding in codings) {
         final code = coding.code?.valueString;
         if (code != null && biomarkerCodes.containsKey(code)) {
-          biomarkers.add(BiomarkerResult(
-            name: biomarkerCodes[code]!,
-            loincCode: code,
-            status: obs.valueCodeableConcept?.text?.valueString ??
-                obs.valueCodeableConcept?.coding?.firstOrNull?.display
-                    ?.valueString,
-            value: obs.valueQuantity?.value?.valueDouble,
-            unit: obs.valueQuantity?.unit?.valueString,
-          ),);
+          biomarkers.add(
+            BiomarkerResult(
+              name: biomarkerCodes[code]!,
+              loincCode: code,
+              status: obs.valueCodeableConcept?.text?.valueString ??
+                  obs.valueCodeableConcept?.coding?.firstOrNull?.display
+                      ?.valueString,
+              value: obs.valueQuantity?.value?.valueDouble,
+              unit: obs.valueQuantity?.unit?.valueString,
+            ),
+          );
         }
       }
     }
@@ -646,11 +655,13 @@ class PatientExtractService {
     final labs = <LabResult>[];
     for (final obs in observations) {
       final categories = obs.category ?? [];
-      final isLab = categories.any((cat) =>
-          cat.coding?.any(
-            (c) => c.code?.valueString == 'laboratory',
-          ) ??
-          false,);
+      final isLab = categories.any(
+        (cat) =>
+            cat.coding?.any(
+              (c) => c.code?.valueString == 'laboratory',
+            ) ??
+            false,
+      );
 
       if (!isLab) continue;
 
@@ -659,13 +670,15 @@ class PatientExtractService {
           obs.code.text?.valueString ??
           'Unknown';
 
-      labs.add(LabResult(
-        name: display,
-        loincCode: code,
-        value: obs.valueQuantity?.value?.valueDouble,
-        unit: obs.valueQuantity?.unit?.valueString,
-        dateTime: obs.effectiveDateTime?.valueDateTime,
-      ),);
+      labs.add(
+        LabResult(
+          name: display,
+          loincCode: code,
+          value: obs.valueQuantity?.value?.valueDouble,
+          unit: obs.valueQuantity?.unit?.valueString,
+          dateTime: obs.effectiveDateTime?.valueDateTime,
+        ),
+      );
     }
     return labs;
   }
@@ -759,16 +772,18 @@ class PatientExtractService {
       });
 
       if (!isCancer) {
-        comorbidities.add(ComorbidityInfo(
-          name: condition.code?.text?.valueString ??
-              codings.firstOrNull?.display?.valueString ??
-              'Unknown condition',
-          code: codings.firstOrNull?.code?.valueString,
-          isActive: condition.clinicalStatus?.coding?.any(
-                (c) => c.code?.valueString == 'active',
-              ) ??
-              true,
-        ),);
+        comorbidities.add(
+          ComorbidityInfo(
+            name: condition.code?.text?.valueString ??
+                codings.firstOrNull?.display?.valueString ??
+                'Unknown condition',
+            code: codings.firstOrNull?.code?.valueString,
+            isActive: condition.clinicalStatus?.coding?.any(
+                  (c) => c.code?.valueString == 'active',
+                ) ??
+                true,
+          ),
+        );
       }
     }
     return comorbidities;

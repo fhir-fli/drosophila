@@ -28,13 +28,15 @@ class CardiacExtractor extends CriterionExtractor {
           _parseComparator(lvefMatch.group(1)) ?? Comparator.greaterOrEqual;
       final value = double.tryParse(lvefMatch.group(2)!);
       if (value != null) {
-        labs.add(LabRequirement(
-          loincCode: '10230-1',
-          displayName: 'LVEF',
-          comparator: comp,
-          value: value,
-          unit: '%',
-        ),);
+        labs.add(
+          LabRequirement(
+            loincCode: '10230-1',
+            displayName: 'LVEF',
+            comparator: comp,
+            value: value,
+            unit: '%',
+          ),
+        );
       }
     }
 
@@ -45,13 +47,15 @@ class CardiacExtractor extends CriterionExtractor {
           _parseComparator(qtcMatch.group(1)) ?? Comparator.lessOrEqual;
       final value = double.tryParse(qtcMatch.group(2)!);
       if (value != null) {
-        labs.add(LabRequirement(
-          loincCode: '8636-3',
-          displayName: 'QTc',
-          comparator: comp,
-          value: value,
-          unit: 'ms',
-        ),);
+        labs.add(
+          LabRequirement(
+            loincCode: '8636-3',
+            displayName: 'QTc',
+            comparator: comp,
+            value: value,
+            unit: 'ms',
+          ),
+        );
       }
     }
 

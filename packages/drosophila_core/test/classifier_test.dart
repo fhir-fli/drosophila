@@ -11,7 +11,8 @@ void main() {
         );
         expect(
           CriterionClassifier.classify(
-              'Patients must be 18 years of age or older',),
+            'Patients must be 18 years of age or older',
+          ),
           CriterionCategory.demographics,
         );
         expect(
@@ -61,7 +62,8 @@ void main() {
         );
         expect(
           CriterionClassifier.classify(
-              'Locally advanced or metastatic disease',),
+            'Locally advanced or metastatic disease',
+          ),
           CriterionCategory.staging,
         );
         expect(
@@ -113,7 +115,8 @@ void main() {
         );
         expect(
           CriterionClassifier.classify(
-              'Prior treatment with checkpoint inhibitor',),
+            'Prior treatment with checkpoint inhibitor',
+          ),
           CriterionCategory.priorTherapy,
         );
         expect(
@@ -157,7 +160,8 @@ void main() {
         );
         expect(
           CriterionClassifier.classify(
-              'Women of childbearing potential must use contraception',),
+            'Women of childbearing potential must use contraception',
+          ),
           CriterionCategory.pregnancy,
         );
       });
@@ -167,12 +171,14 @@ void main() {
       test('classifies consent criteria', () {
         expect(
           CriterionClassifier.classify(
-              'Willing and able to provide informed consent',),
+            'Willing and able to provide informed consent',
+          ),
           CriterionCategory.consent,
         );
         expect(
           CriterionClassifier.classify(
-              'Ability to comply with study procedures',),
+            'Ability to comply with study procedures',
+          ),
           CriterionCategory.consent,
         );
       });

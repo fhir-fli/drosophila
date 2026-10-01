@@ -71,43 +71,19 @@ class PatientExtractService {
     return null;
   }
 
-  Future<List<Condition>> _fetchConditions(Uri base, String patientId) async {
-    try {
-      final request = FhirSearchRequest(
-        base: base,
-        resourceType: 'Condition',
-        parameters: RestfulParameters()..add('patient', patientId),
-        headers: headers,
-      );
-      final response = await request.sendRequest();
-      if (response.statusCode == 200) {
-        final json = jsonDecode(response.body) as Map<String, dynamic>;
-        final resource = Resource.fromJson(json);
-        if (resource is Bundle) {
-          return (resource.entry ?? [])
-              .map((e) => e.resource)
-              .whereType<Condition>()
-              .toList();
-        }
-      }
-    } on Object catch (_) {
-      // The server's reply and JSON are not ours: whatever the request or the
-      // model rejects is an empty result.
-    }
-    return [];
-  }
-
-  Future<List<Observation>> _fetchObservations(
+  /// Every resource of [T] a search returns, or none: the server's reply
+  /// and JSON are not ours, so whatever the request or the model rejects is
+  /// an empty result. The four typed searches used to carry this block each.
+  Future<List<T>> _searchAll<T extends Resource>(
     Uri base,
-    String patientId,
+    String resourceType,
+    RestfulParameters parameters,
   ) async {
     try {
       final request = FhirSearchRequest(
         base: base,
-        resourceType: 'Observation',
-        parameters: RestfulParameters()
-          ..add('patient', patientId)
-          ..add('category', 'laboratory,vital-signs'),
+        resourceType: resourceType,
+        parameters: parameters,
         headers: headers,
       );
       final response = await request.sendRequest();
@@ -117,74 +93,48 @@ class PatientExtractService {
         if (resource is Bundle) {
           return (resource.entry ?? [])
               .map((e) => e.resource)
-              .whereType<Observation>()
+              .whereType<T>()
               .toList();
         }
       }
     } on Object catch (_) {
-      // The server's reply and JSON are not ours: whatever the request or the
-      // model rejects is an empty result.
+      // See above: not ours to interpret.
     }
     return [];
   }
+
+  Future<List<Condition>> _fetchConditions(Uri base, String patientId) =>
+      _searchAll(
+        base,
+        'Condition',
+        RestfulParameters()..add('patient', patientId),
+      );
+
+  Future<List<Observation>> _fetchObservations(Uri base, String patientId) =>
+      _searchAll(
+        base,
+        'Observation',
+        RestfulParameters()
+          ..add('patient', patientId)
+          ..add('category', 'laboratory,vital-signs'),
+      );
 
   Future<List<MedicationRequest>> _fetchMedicationRequests(
     Uri base,
     String patientId,
-  ) async {
-    try {
-      final request = FhirSearchRequest(
-        base: base,
-        resourceType: 'MedicationRequest',
-        parameters: RestfulParameters()..add('patient', patientId),
-        headers: headers,
+  ) =>
+      _searchAll(
+        base,
+        'MedicationRequest',
+        RestfulParameters()..add('patient', patientId),
       );
-      final response = await request.sendRequest();
-      if (response.statusCode == 200) {
-        final json = jsonDecode(response.body) as Map<String, dynamic>;
-        final resource = Resource.fromJson(json);
-        if (resource is Bundle) {
-          return (resource.entry ?? [])
-              .map((e) => e.resource)
-              .whereType<MedicationRequest>()
-              .toList();
-        }
-      }
-    } on Object catch (_) {
-      // The server's reply and JSON are not ours: whatever the request or the
-      // model rejects is an empty result.
-    }
-    return [];
-  }
 
-  Future<List<Procedure>> _fetchProcedures(
-    Uri base,
-    String patientId,
-  ) async {
-    try {
-      final request = FhirSearchRequest(
-        base: base,
-        resourceType: 'Procedure',
-        parameters: RestfulParameters()..add('patient', patientId),
-        headers: headers,
+  Future<List<Procedure>> _fetchProcedures(Uri base, String patientId) =>
+      _searchAll(
+        base,
+        'Procedure',
+        RestfulParameters()..add('patient', patientId),
       );
-      final response = await request.sendRequest();
-      if (response.statusCode == 200) {
-        final json = jsonDecode(response.body) as Map<String, dynamic>;
-        final resource = Resource.fromJson(json);
-        if (resource is Bundle) {
-          return (resource.entry ?? [])
-              .map((e) => e.resource)
-              .whereType<Procedure>()
-              .toList();
-        }
-      }
-    } on Object catch (_) {
-      // The server's reply and JSON are not ours: whatever the request or the
-      // model rejects is an empty result.
-    }
-    return [];
-  }
 
   PatientProfile _buildProfileFromResources({
     required String patientId,

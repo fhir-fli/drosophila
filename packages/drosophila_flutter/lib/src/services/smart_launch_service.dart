@@ -28,7 +28,7 @@ class SmartLaunchService {
     return SmartLaunchService(
       config: SmartConfig(
         clientId: clientId,
-        fhirBaseUrl: fhirBaseUrl.toFhirUri,
+        fhirBaseUrl: Uri.parse(fhirBaseUrl),
         redirectUri: redirectUri,
         scopes: scopes,
         enablePkce: enablePkce,
@@ -148,7 +148,7 @@ class SmartLaunchService {
     return SmartLaunchService(
       config: SmartConfig(
         clientId: clientId,
-        fhirBaseUrl: iss.toFhirUri,
+        fhirBaseUrl: Uri.parse(iss),
         redirectUri: redirectUri,
         launchType: LaunchType.ehr,
         launchToken: launch,

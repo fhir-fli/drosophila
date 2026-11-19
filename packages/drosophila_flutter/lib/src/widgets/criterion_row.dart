@@ -1,6 +1,6 @@
 import 'package:drosophila_core/drosophila_core.dart';
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CriterionRow extends StatelessWidget {
   const CriterionRow({required this.result, super.key});
@@ -11,17 +11,17 @@ class CriterionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final (icon, iconColor) = switch (result.verdict) {
       MatchVerdict.met => (
-          Icons.check_circle_rounded,
-          DrosophilaColors.met,
-        ),
+        Icons.check_circle_rounded,
+        DrosophilaColors.met,
+      ),
       MatchVerdict.notMet => (
-          Icons.cancel_rounded,
-          DrosophilaColors.notMet,
-        ),
+        Icons.cancel_rounded,
+        DrosophilaColors.notMet,
+      ),
       MatchVerdict.indeterminate => (
-          Icons.help_rounded,
-          DrosophilaColors.indeterminate,
-        ),
+        Icons.help_rounded,
+        DrosophilaColors.indeterminate,
+      ),
     };
 
     return Padding(

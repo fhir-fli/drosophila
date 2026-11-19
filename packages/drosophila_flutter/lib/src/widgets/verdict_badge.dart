@@ -1,6 +1,6 @@
 import 'package:drosophila_core/drosophila_core.dart';
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class VerdictBadge extends StatelessWidget {
   const VerdictBadge({required this.verdict, super.key});
@@ -11,23 +11,23 @@ class VerdictBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (icon, label, fg, bg) = switch (verdict) {
       MatchVerdict.met => (
-          Icons.check_circle_rounded,
-          'Met',
-          DrosophilaColors.met,
-          DrosophilaColors.metLight,
-        ),
+        Icons.check_circle_rounded,
+        'Met',
+        DrosophilaColors.met,
+        DrosophilaColors.metLight,
+      ),
       MatchVerdict.notMet => (
-          Icons.cancel_rounded,
-          'Not met',
-          DrosophilaColors.notMet,
-          DrosophilaColors.notMetLight,
-        ),
+        Icons.cancel_rounded,
+        'Not met',
+        DrosophilaColors.notMet,
+        DrosophilaColors.notMetLight,
+      ),
       MatchVerdict.indeterminate => (
-          Icons.help_rounded,
-          'Unknown',
-          DrosophilaColors.indeterminate,
-          DrosophilaColors.indeterminateLight,
-        ),
+        Icons.help_rounded,
+        'Unknown',
+        DrosophilaColors.indeterminate,
+        DrosophilaColors.indeterminateLight,
+      ),
     };
 
     return Container(

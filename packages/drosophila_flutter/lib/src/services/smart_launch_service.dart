@@ -8,7 +8,7 @@ import 'package:fhir_r4_auth/fhir_r4_auth.dart';
 /// and standalone launch (user provides FHIR server URL).
 class SmartLaunchService {
   SmartLaunchService({required this.config})
-      : _client = SmartFhirClient(config: config);
+    : _client = SmartFhirClient(config: config);
 
   /// Create a [SmartLaunchService] for standalone launch.
   factory SmartLaunchService.forStandalone({

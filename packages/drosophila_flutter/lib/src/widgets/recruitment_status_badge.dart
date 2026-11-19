@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A color-coded badge showing a trial's recruitment status.
 class RecruitmentStatusBadge extends StatelessWidget {

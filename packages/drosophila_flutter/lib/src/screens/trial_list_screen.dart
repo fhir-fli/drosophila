@@ -2,7 +2,7 @@ import 'package:drosophila_core/drosophila_core.dart';
 import 'package:drosophila_flutter/src/screens/trial_detail_screen.dart';
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
 import 'package:drosophila_flutter/src/widgets/trial_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum TrialFilter { all, eligible, review }
 
@@ -27,8 +27,9 @@ class _TrialListScreenState extends State<TrialListScreen> {
 
   List<TrialMatchResult> get _filtered {
     // Never show trials that are fully disqualified (score == 0 with notMet)
-    final viable =
-        widget.results.where((r) => r.verdict != MatchVerdict.notMet).toList();
+    final viable = widget.results
+        .where((r) => r.verdict != MatchVerdict.notMet)
+        .toList();
 
     return switch (_filter) {
       TrialFilter.all => viable,
@@ -101,8 +102,9 @@ class _TrialListScreenState extends State<TrialListScreen> {
                         Icon(
                           Icons.science_outlined,
                           size: 48,
-                          color: DrosophilaColors.textSecondary
-                              .withValues(alpha: 0.5),
+                          color: DrosophilaColors.textSecondary.withValues(
+                            alpha: 0.5,
+                          ),
                         ),
                         const SizedBox(height: 12),
                         const Text(
@@ -137,8 +139,9 @@ class _TrialListScreenState extends State<TrialListScreen> {
   }
 
   int _countFor(TrialFilter filter) {
-    final viable =
-        widget.results.where((r) => r.verdict != MatchVerdict.notMet);
+    final viable = widget.results.where(
+      (r) => r.verdict != MatchVerdict.notMet,
+    );
     return switch (filter) {
       TrialFilter.all => viable.length,
       TrialFilter.eligible =>

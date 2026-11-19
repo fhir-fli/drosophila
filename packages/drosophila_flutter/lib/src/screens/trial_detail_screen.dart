@@ -5,7 +5,7 @@ import 'package:drosophila_flutter/src/widgets/recruitment_status_badge.dart';
 import 'package:drosophila_flutter/src/widgets/score_ring.dart';
 import 'package:drosophila_flutter/src/widgets/verdict_badge.dart';
 import 'package:drosophila_flutter/src/widgets/verdict_counts.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class TrialDetailScreen extends StatelessWidget {
@@ -17,10 +17,12 @@ class TrialDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final inclusion =
-        result.criterionResults.where((r) => !r.criterion.isExclusion).toList();
-    final exclusion =
-        result.criterionResults.where((r) => r.criterion.isExclusion).toList();
+    final inclusion = result.criterionResults
+        .where((r) => !r.criterion.isExclusion)
+        .toList();
+    final exclusion = result.criterionResults
+        .where((r) => r.criterion.isExclusion)
+        .toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -101,8 +103,10 @@ class _HeaderSection extends StatelessWidget {
             children: [
               if (trial.phase != null)
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.primaryContainer,
                     borderRadius: BorderRadius.circular(6),
@@ -181,7 +185,8 @@ class _CriteriaSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Sort: met first, then indeterminate, then notMet
-    final sorted = [...results]..sort((a, b) {
+    final sorted = [...results]
+      ..sort((a, b) {
         const order = {
           MatchVerdict.met: 0,
           MatchVerdict.indeterminate: 1,
@@ -264,7 +269,8 @@ class _TrialInfoSection extends StatelessWidget {
           if (trial.locations.isNotEmpty)
             _InfoRow(
               label: 'Sites',
-              value: '${trial.locations.length} location'
+              value:
+                  '${trial.locations.length} location'
                   '${trial.locations.length == 1 ? '' : 's'}',
             ),
         ],

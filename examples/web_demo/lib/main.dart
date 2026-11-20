@@ -1,8 +1,9 @@
 import 'dart:async';
+
 import 'package:drosophila_core/drosophila_core.dart';
 import 'package:drosophila_flutter/drosophila_flutter.dart';
 import 'package:drosophila_web_demo/sample_data.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const DrosophilaWebDemo());
@@ -88,8 +89,8 @@ class _PatientPicker extends StatelessWidget {
                 Text(
                   'Drosophila',
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
@@ -400,8 +401,9 @@ class _TrialResultsBodyState extends State<_TrialResultsBody> {
   TrialFilter _filter = TrialFilter.all;
 
   List<TrialMatchResult> get _filtered {
-    final viable =
-        widget.results.where((r) => r.verdict != MatchVerdict.notMet).toList();
+    final viable = widget.results
+        .where((r) => r.verdict != MatchVerdict.notMet)
+        .toList();
 
     return switch (_filter) {
       TrialFilter.all => viable,
@@ -413,8 +415,9 @@ class _TrialResultsBodyState extends State<_TrialResultsBody> {
   }
 
   int _countFor(TrialFilter filter) {
-    final viable =
-        widget.results.where((r) => r.verdict != MatchVerdict.notMet);
+    final viable = widget.results.where(
+      (r) => r.verdict != MatchVerdict.notMet,
+    );
     return switch (filter) {
       TrialFilter.all => viable.length,
       TrialFilter.eligible =>
@@ -464,8 +467,9 @@ class _TrialResultsBodyState extends State<_TrialResultsBody> {
                       Icon(
                         Icons.science_outlined,
                         size: 48,
-                        color: DrosophilaColors.textSecondary
-                            .withValues(alpha: 0.5),
+                        color: DrosophilaColors.textSecondary.withValues(
+                          alpha: 0.5,
+                        ),
                       ),
                       const SizedBox(height: 12),
                       const Text(

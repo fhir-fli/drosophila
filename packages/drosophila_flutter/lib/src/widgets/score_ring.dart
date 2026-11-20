@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ScoreRing extends StatelessWidget {
   const ScoreRing({

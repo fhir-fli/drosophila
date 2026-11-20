@@ -3,7 +3,7 @@ import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
 import 'package:drosophila_flutter/src/widgets/recruitment_status_badge.dart';
 import 'package:drosophila_flutter/src/widgets/score_ring.dart';
 import 'package:drosophila_flutter/src/widgets/verdict_counts.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrialCard extends StatelessWidget {
   const TrialCard({

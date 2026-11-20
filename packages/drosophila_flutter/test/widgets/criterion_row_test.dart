@@ -1,7 +1,7 @@
 import 'package:drosophila_core/drosophila_core.dart';
 import 'package:drosophila_flutter/drosophila_flutter.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('CriterionRow', () {
@@ -18,7 +18,9 @@ void main() {
       );
 
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
+        const MaterialApp(
+          home: Scaffold(body: CriterionRow(result: result)),
+        ),
       );
 
       expect(find.text('Age >= 18 years'), findsOneWidget);
@@ -37,7 +39,9 @@ void main() {
       );
 
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
+        const MaterialApp(
+          home: Scaffold(body: CriterionRow(result: result)),
+        ),
       );
 
       expect(find.textContaining('Patient: ECOG 1'), findsOneWidget);
@@ -55,7 +59,9 @@ void main() {
       );
 
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
+        const MaterialApp(
+          home: Scaffold(body: CriterionRow(result: result)),
+        ),
       );
 
       expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
@@ -73,7 +79,9 @@ void main() {
       );
 
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
+        const MaterialApp(
+          home: Scaffold(body: CriterionRow(result: result)),
+        ),
       );
 
       expect(find.byIcon(Icons.cancel_rounded), findsOneWidget);
@@ -91,7 +99,9 @@ void main() {
       );
 
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: CriterionRow(result: result))),
+        const MaterialApp(
+          home: Scaffold(body: CriterionRow(result: result)),
+        ),
       );
 
       expect(find.byIcon(Icons.help_rounded), findsOneWidget);

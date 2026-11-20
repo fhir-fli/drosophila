@@ -7,7 +7,7 @@ version: 0.1.0
 publish_to: none
 
 environment:
-  sdk: ^3.5.0
+  sdk: ^3.13.0
 
 dependencies:
   drosophila_core: ^0.1.0
@@ -16,6 +16,7 @@ dependencies:
   fhir_r4_auth: ^0.14.0
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
 
 flutter:
   uses-material-design: true

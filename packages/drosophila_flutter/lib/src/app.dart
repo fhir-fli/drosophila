@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:drosophila_core/drosophila_core.dart';
 import 'package:drosophila_flutter/src/screens/trial_list_screen.dart';
 import 'package:drosophila_flutter/src/theme/drosophila_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Root widget for the Drosophila SMART on FHIR app.
 ///

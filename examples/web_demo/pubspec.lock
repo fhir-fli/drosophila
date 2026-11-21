@@ -163,10 +163,18 @@ packages:
     dependency: transitive
     description:
       name: fhir_auth
-      sha256: "217ca1b1ab7fda0be842e0ca2c64e1f944eaa40e87f9bdbc7e82c45c42ba18c6"
+      sha256: "09dfb8e273bd96698df69ab08c91bd38a6b2f6e12183eb2d155332fe9fa3c34b"
       url: "https://pub.dev"
     source: hosted
-    version: "0.13.0"
+    version: "0.15.0"
+  fhir_auth_core:
+    dependency: transitive
+    description:
+      name: fhir_auth_core
+      sha256: "2903403e98bbcab9fa05de19aa8366795d775027d2b6e0bb3c99a509c8c090fe"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.15.0"
   fhir_cds_hooks:
     dependency: transitive
     description:
@@ -183,16 +191,8 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.6.1"
-  fhir_path:
-    dependency: transitive
-    description:
-      name: fhir_path
-      sha256: "263913f41045a1f9fbc8a51b1d8166b7bee504d54dd00feef018b7463aa24fb4"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.15.0"
   fhir_r4:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: fhir_r4
       sha256: "654b4cf3648415028e416df9d1ec21fd0cad147790a304ac1c1559966cd994da"
@@ -208,26 +208,18 @@ packages:
     source: hosted
     version: "0.14.0"
   fhir_r4_auth:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: fhir_r4_auth
-      sha256: db753af76c1014403da9a06a391b955232306deb11e7911b57f2f78dcc02eb9c
+      sha256: a9ae7766e39a92e9dd9bae11ca556ac7b95fa9167ab0df9f0455de6be758582d
       url: "https://pub.dev"
     source: hosted
-    version: "0.14.0"
+    version: "0.15.0"
   fhir_r4_cds_hooks:
     dependency: transitive
     description:
       name: fhir_r4_cds_hooks
       sha256: c0c6dad32bb37c1c97e0581c614d8c9ecf7b8b8e8ea1eee490b779121bdda077
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.14.0"
-  fhir_r4_path:
-    dependency: transitive
-    description:
-      name: fhir_r4_path
-      sha256: f1432a3025c16b35a0653b4718c809198a5a721eb1afa730878f7fb3b067f425
       url: "https://pub.dev"
     source: hosted
     version: "0.14.0"
@@ -664,14 +656,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
-  ucum:
-    dependency: transitive
-    description:
-      name: ucum
-      sha256: "9e4730ee9b6a847aea20fbbbb4e11eeee0ac14205e1ed70cd3f6ba7a0c87121f"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.9.1"
   url_launcher:
     dependency: transitive
     description:

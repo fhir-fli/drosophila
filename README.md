@@ -36,7 +36,7 @@ drosophila/
 │   ├── drosophila_core/        # Pure Dart: models, parser, matching engine, services
 │   └── drosophila_flutter/     # Flutter: SMART on FHIR app UI
 └── examples/
-    └── basic_example/
+    └── web_demo/               # Web demo with 3 sample oncology patients
 ```
 
 Two packages following the katydid pattern — headless core (no Flutter dependency) for testability and potential CLI/server use, plus a Flutter UI package.

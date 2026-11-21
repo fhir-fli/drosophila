@@ -11,7 +11,7 @@ environment:
 dependencies:
   drosophila_core: ^0.1.0
   fhir_r4: ^0.14.0
-  fhir_r4_auth: ^0.14.0
+  fhir_r4_auth: ^0.15.0
   fhir_r4_cds_hooks: ^0.14.0
   flutter:
     sdk: flutter

@@ -32,8 +32,7 @@ dependency_overrides:
     path: ../../packages/drosophila_flutter
 
 # App icon: fhirfli-icons set. Regenerate with
-# `dart run flutter_launcher_icons`. Linux has no generator; its icon
-# is linux/runner/resources/app_icon.png (the rounded 512 tile).
+# `dart run flutter_launcher_icons`, then apply_app_icons.py for the favicon, and the rest.
 flutter_launcher_icons:
   image_path: "assets/icon/drosophila-launcher-1024.png"
   android: false

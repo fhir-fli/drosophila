@@ -171,10 +171,10 @@ packages:
     dependency: transitive
     description:
       name: fhir_at_rest
-      sha256: a387ea29b1ead8ce0e60da6a507613594cea8a14813e4cae1a3177f28636aa7f
+      sha256: "221655d4338932f2f818c02eb502ad08e0516d6fb5354c18e33143f3305eec7d"
       url: "https://pub.dev"
     source: hosted
-    version: "0.13.0"
+    version: "0.15.0"
   fhir_auth:
     dependency: transitive
     description:
@@ -203,26 +203,26 @@ packages:
     dependency: transitive
     description:
       name: fhir_node
-      sha256: "3fec7f3d5dcc0e699b42b9f64c292acc794f27caf729811e0f984abd26ca4f95"
+      sha256: bd5995322cec96a7048e90389c0c1505b734e1016d36e24cb60b658a75fd8a2f
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.1"
+    version: "0.6.2"
   fhir_r4:
     dependency: transitive
     description:
       name: fhir_r4
-      sha256: "654b4cf3648415028e416df9d1ec21fd0cad147790a304ac1c1559966cd994da"
+      sha256: "8de33fe2d28eae25ef5ef7db2abc9927ff6c013920c68b0da1fa4d2578473dac"
       url: "https://pub.dev"
     source: hosted
-    version: "0.14.0"
+    version: "0.15.2"
   fhir_r4_at_rest:
     dependency: transitive
     description:
       name: fhir_r4_at_rest
-      sha256: "2d083361db1110df22f5642de9fe5b5b7b1962e3ca264e9917d8ef315bcdf7ef"
+      sha256: df811805e1c3ec7a3c02e947bcf7f9009417e64c0a932c9188d7597c60a9b11a
       url: "https://pub.dev"
     source: hosted
-    version: "0.14.0"
+    version: "0.16.0"
   fhir_r4_auth:
     dependency: transitive
     description:
@@ -235,10 +235,10 @@ packages:
     dependency: transitive
     description:
       name: fhir_r4_cds_hooks
-      sha256: c0c6dad32bb37c1c97e0581c614d8c9ecf7b8b8e8ea1eee490b779121bdda077
+      sha256: "63a2a9f8695fbdcc0727d0e1d9911bbc54df701d2bb50e548817151b5618dc8d"
       url: "https://pub.dev"
     source: hosted
-    version: "0.14.0"
+    version: "0.15.0"
   fixnum:
     dependency: transitive
     description:

@@ -20,6 +20,9 @@ flutter:
   uses-material-design: true
 
 dev_dependencies:
+  # unimported: a command-line tool, run as `dart run flutter_launcher_icons`;
+  # it writes the app icons from the flutter_launcher_icons block below.
+  flutter_launcher_icons: ^0.14.4
   flutter_test:
     sdk: flutter
   very_good_analysis: ^10.2.0
@@ -29,3 +32,15 @@ dependency_overrides:
     path: ../../packages/drosophila_core
   drosophila_flutter:
     path: ../../packages/drosophila_flutter
+
+# App icon: fhirfli-icons set. Regenerate with
+# `dart run flutter_launcher_icons`, then apply_app_icons.py for the favicon, and the rest.
+flutter_launcher_icons:
+  image_path: "assets/icon/drosophila-launcher-1024.png"
+  android: false
+  ios: false
+  web:
+    generate: true
+    image_path: "assets/icon/drosophila-launcher-1024.png"
+    background_color: "#0E1726"
+    theme_color: "#0E1726"

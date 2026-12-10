@@ -1,0 +1,24 @@
+Drosophila
+Copyright (c) 2026 FHIR-FLI. Licensed under the MIT License (see LICENSE).
+
+The source code contains code identifiers from the following code systems.
+They are used under their own terms, not under the MIT License.
+
+SNOMED CT
+This material includes SNOMED Clinical Terms® (SNOMED CT®), which is used by
+permission of SNOMED International. All rights reserved. SNOMED CT® was
+originally created by the College of American Pathologists. "SNOMED" and
+"SNOMED CT" are registered trademarks of SNOMED International. Use of SNOMED CT
+outside a SNOMED International member country may require a licence:
+https://www.snomed.org/get-snomed
+
+LOINC
+This material contains content from LOINC® (https://loinc.org). LOINC is
+copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers
+Names and Codes (LOINC) Committee and is available at no cost under the license
+at https://loinc.org/license. LOINC® is a registered United States trademark of
+Regenstrief Institute, Inc.
+
+ICD-10
+Cancer diagnosis code ranges follow ICD-10 (World Health Organization) and
+ICD-10-CM (US National Center for Health Statistics).
